@@ -2,22 +2,21 @@
 
 This repository is a research fork of **HoloSoma** focused on robust humanoid locomotion for the Unitree G1. The repository contains the modified HoloSoma framework, training and deployment utilities, experimental configurations, and analysis tools used throughout the project. The project aims to extend the original locomotion framework toward a perceptive locomotion in dynamic environments, with emphasis on detecting hazardous ground regions and preventing unstable foothold selection around moving obstacles.
 
-Event-Driven Ground Obstacle Avoidance for Humanoid Locomotion
+**Event-Driven Ground Obstacle Avoidance for Humanoid Locomotion
 
-Neuromorphic Control — Summer 2026
+Neuromorphic Control - Summer 2026 Project Report**
 
-Project Report
-
-Team Members:
+**
+Team Members:**
 - Protas, Maria.
 - Ruiz, Ricardo.
 
 
-Course: Neuromorphic ControlTerm: Summer 2026
+**Course:** Neuromorphic ControlTerm: Summer 2026
 
-Institution: University of Osnabrück
+**Institution:** University of Osnabrück
 
-Submission: Final Project Report
+**Submission:** Final Project Report
 
 
 
