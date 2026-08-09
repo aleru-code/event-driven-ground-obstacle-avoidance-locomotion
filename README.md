@@ -1,148 +1,302 @@
-# Holosoma
+#  I. Training guide
 
-Holosoma (Greek: "whole-body") is a comprehensive humanoid robotics framework for training and deploying reinforcement learning policies on humanoid robots, as well as motion retargeting. Supports locomotion (velocity tracking) and whole-body tracking tasks across multiple simulators (IsaacGym, IsaacSim, MJWarp, MuJoCo) with algorithms like PPO and FastSAC.
+## 1. Activate the training environment
 
-## Features
-
-- **Multi-simulator support**: IsaacGym, IsaacSim, MuJoCo Warp (MJWarp), and MuJoCo (inference only)
-- **Multiple RL algorithms**: PPO and FastSAC
-- **Robot support**: Unitree G1 and Booster T1 humanoids
-- **Task types**: Locomotion (velocity tracking) and whole-body tracking
-- **Sim-to-sim and sim-to-real deployment**: Shared inference pipeline across simulation and real robot control
-- **Motion retargeting**: Convert human motion capture data to robot motions while preserving interactions with objects and terrain
-- **Wandb integration**: Video logging, automatic ONNX checkpoint uploads, and direct checkpoint loading from Wandb
-
-## Repository Structure
-
-```
-src/
-├── holosoma/              # Core training framework (locomotion & whole-body tracking)
-├── holosoma_inference/    # Inference and deployment pipeline
-└── holosoma_retargeting/  # Motion retargeting from human motion data to robots
-```
-
-## Documentation
-
-- **[Training Guide](src/holosoma/README.md)** - Train locomotion and whole-body tracking policies in IsaacGym/IsaacSim
-- **[Inference & Deployment Guide](src/holosoma_inference/README.md)** - Deploy policies to real robots or evaluate in MuJoCo simulation
-- **[Retargeting Guide](src/holosoma_retargeting/holosoma_retargeting/README.md)** - Convert human motion capture data to robot motions
-
-## Quick Start
-
-### Setup
-
-Choose the appropriate setup script based on your use case:
+from the root folder of the project:
 
 ```bash
-# For IsaacGym training
-bash scripts/setup_isaacgym.sh
-
-# For IsaacSim training
-# Requires Ubuntu 22.04 or later due to IsaacSim dependencies
-bash scripts/setup_isaacsim.sh
-
-# For MJWarp training and MuJoCo simulation (inference) — conda
-bash scripts/setup_mujoco.sh
-
-# For MJWarp training and MuJoCo simulation (inference) — uv (alternative)
-bash scripts/setup_mujoco_via_uv.sh
-
-# For inference/deployment
-bash scripts/setup_inference.sh
-
-# For motion retargeting
-bash scripts/setup_retargeting.sh
+source scripts/source_mujoco_uv_setup.sh
 ```
 
-### Training
-
-Train a G1 robot with FastSAC on IsaacGym:
+For simplicity we should use a variable name for our training:
 
 ```bash
-source scripts/source_isaacgym_setup.sh
+RUN_NAME="g1_original_rewards_80k"
+```
+
+The resulting directory will look similar to:
+
+```text
+logs/hv-g1-manager/20260809_123456-g1_original_rewards_80k-locomotion
+```
+
+Check CUDA:
+
+```bash
+python -c \
+'import torch; print("torch =", torch.__version__); print("cuda =", torch.cuda.is_available())'
+```
+
+Expected:
+
+```text
+cuda = True
+```
+
+## 2. Confirm active rewards (and no other training or simulation is running)
+
+Confirm rewards
+
+```bash
+scripts/confirm_rewards.py
+```
+
+For the original HoloSoma configuration, the important values should be:
+
+```text
+tracking_lin_vel_weight=2.0
+left_hip_roll_pose_weight=1.0
+right_hip_roll_pose_weight=1.0
+```
+
+Confirm no other training or simulation is running
+
+```bash
+pgrep -af '[t]rain_agent\.py|[r]un_sim\.py'
+```
+
+we should expect no outputs here.
+## 3. Start fresh training
+
+```bash
 python src/holosoma/holosoma/train_agent.py \
-    exp:g1-29dof-fast-sac \
-    simulator:isaacgym \
-    logger:wandb \
-    --training.seed 1
+  exp:g1-29dof-fast-sac \
+  simulator:mjwarp \
+  terrain:terrain-locomotion-plane \
+  algo:fast-sac \
+  --training.headless True \
+  --training.num-envs 512 \
+  --training.seed 42 \
+  --training.name "$RUN_NAME" \
+  --algo.config.num-learning-iterations 80000 \
+  --algo.config.buffer-size 256 \
+  --algo.config.batch-size 2048 \
+  --algo.config.learning-starts 542 \
+  --algo.config.policy-frequency 4 \
+  --algo.config.num-updates 4 \
+  --algo.config.actor-learning-rate 0.0003 \
+  --algo.config.critic-learning-rate 0.0003 \
+  --algo.config.alpha-learning-rate 0.0003 \
+  --algo.config.compile False \
+  --algo.config.amp True \
+  --algo.config.amp-dtype bf16 \
+  --algo.config.save-interval 5000 \
+  --algo.config.logging-interval 10
 ```
 
-> **Note:** For headless servers, see the [training guide](src/holosoma/README.md#video-recording) for video recording configuration.
+The training values were chosen based on the profile of our training station. Training begins immediately. Because this command has no checkpoint, it is going to starts from zero. Because it has no reward CLI overrides, it uses the active source reward configuration printed by `scripts/confirm_rewards.py`.
 
-See the [Training Guide](src/holosoma/README.md) for more examples and configuration options.
+With a 5k save interval, files should progressively save as:
 
-### Quick Demo
+```text
+model_0005000.pt
+model_0010000.pt
+model_0015000.pt
+...
+model_0080000.pt
+```
 
-We provide scripts to run the complete pipeline: (data downloading and processing for LAFAN), retargeting, data conversion, and whole-body tracking policy training.
+
+
+
+---
+
+
+
+
+# II. Resuming from checkpoints
+
+## 1. Select the latest checkpoint
 
 ```bash
-# Run retargeting and whole-body tracking policy training using OMOMO data
-bash demo_scripts/demo_omomo_wb_tracking.sh
+SOURCE_RUN_NAME="g1_original_rewards_80k" (this is the name we had before)
 
-# Run retargeting and whole-body tracking policy training using LAFAN data
-bash demo_scripts/demo_lafan_wb_tracking.sh
+SOURCE_RUN_DIR="$(
+  ls -dt logs/hv-g1-manager/*"${SOURCE_RUN_NAME}"* |
+  head -n 1
+)"
+
+echo "$SOURCE_RUN_DIR"
+
+CKPT="$(ls -v "$SOURCE_RUN_DIR"/model_*.pt | tail -n 1)"
+echo "$CKPT"
 ```
 
-### Deployment & Evaluation
+This is a simpler way for running from checkpoints
 
-After training, deploy your policies:
+## 2. Resume checkpoint to the final target
 
-- **Real Robot**: See [Real Robot Locomotion](src/holosoma_inference/docs/workflows/real-robot-locomotion.md) or [Real Robot WBT](src/holosoma_inference/docs/workflows/real-robot-wbt.md)
-- **MuJoCo Simulation**: See [Sim-to-Sim Locomotion](src/holosoma_inference/docs/workflows/sim-to-sim-locomotion.md) or [Sim-to-Sim WBT](src/holosoma_inference/docs/workflows/sim-to-sim-wbt.md)
+Use the same settings as the original run, add the checkpoint, and choose a new name:
 
-Or browse all deployment options in the [Inference & Deployment Guide](src/holosoma_inference/README.md).
+```bash
+RESUME_NAME="resumed_g1_original_rewards_80k" (this is the resumes name)
 
-### Demo Videos
+python src/holosoma/holosoma/train_agent.py \
+  exp:g1-29dof-fast-sac \
+  simulator:mjwarp \
+  terrain:terrain-locomotion-plane \
+  algo:fast-sac \
+  --training.headless True \
+  --training.num-envs 512 \
+  --training.seed 42 \
+  --training.name "$NEW_RESUME_NAME" \                (new name)
+  --training.checkpoint "$CKPT" \  (you can also use "/path/model_0050000.pt")
+  --algo.config.num-learning-iterations 80000 \
+  --algo.config.buffer-size 256 \
+  --algo.config.batch-size 2048 \
+  --algo.config.learning-starts 542 \
+  --algo.config.policy-frequency 4 \
+  --algo.config.num-updates 4 \
+  --algo.config.actor-learning-rate 0.0003 \
+  --algo.config.critic-learning-rate 0.0003 \
+  --algo.config.alpha-learning-rate 0.0003 \
+  --algo.config.compile False \
+  --algo.config.amp True \
+  --algo.config.amp-dtype bf16 \
+  --algo.config.save-interval 5000 \
+  --algo.config.logging-interval 10
+```
 
-Watch real-world deployments of Holosoma policies *(click thumbnails to play)*
+`80000` is the final target. If the checkpoint is at 50k, the trainer continues toward 80k
 
-<table>
-  <tr>
-    <th>G1 Locomotion</th>
-    <th>T1 Locomotion</th>
-    <th>G1 Dancing</th>
-  </tr>
-  <tr>
-    <td width="33%">
-      <a href="https://youtu.be/YYMgj5BDIMI">
-        <img src="https://img.youtube.com/vi/YYMgj5BDIMI/hqdefault.jpg" width="100%" alt="▶ G1 Locomotion">
-      </a>
-    </td>
-    <td width="33%">
-      <a href="https://youtu.be/Q6rNHJZ2a6Y">
-        <img src="https://img.youtube.com/vi/Q6rNHJZ2a6Y/hqdefault.jpg" width="100%" alt="▶ T1 Locomotion">
-      </a>
-    </td>
-    <td width="33%">
-      <a href="https://youtu.be/ouPk69_eFfE">
-        <img src="https://img.youtube.com/vi/ouPk69_eFfE/hqdefault.jpg" width="100%" alt="▶ G1 Dancing">
-      </a>
-    </td>
-  </tr>
-</table>
+# Additional practical tips for beginners
+
+- Keep the PC connected to AC power :)
+- Avoid running Classic MuJoCo or another training process simultaneously.
+- Use unique, descriptive run names please.
+- Preserve `holosoma_config.yaml`, the final PT, final ONNX, and `train.log` for every reportable run if you want to compare it.
+- Do not edit reward or algorithm configuration while training is running.
+- Check free disk space before a long run
+- Avoid `kill -9`. If training must stop, use `Ctrl+C` in the actual training terminal and resume from the latest completed checkpoint.
+- You can Monitor GPU usage:
+
+```bash
+nvidia-smi
+```
+
+- Confirm training is running:
+
+```bash
+pgrep -af '[t]rain_agent\.py'
+```
 
 
-## Issue Reporting
 
-We welcome feedback and issue reports to help improve holosoma. Please use issues to:
 
-- Report bugs and technical issues
-- Request new features
 
-## Support
+---
 
-If you need help with anything aside from issues feel free to join our [discord server](https://discord.gg/TPupMvpqHc).
 
-Use the discord to discuss larger plans and other more involved problems.
 
-## Security
 
-See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more information.
+# III. Deployment guide
 
-## Citation
 
-If you use Holosoma in your research, please cite it according to the "Cite this repository" panel on the right sidebar of the Github repo.
+## 1. Start MuJoCo from Terminal 1
 
-## License
+Start the simulation
+```bash
+./scripts/start_simulation.sh
+```
 
-This project is licensed under the Apache-2.0 License.
+Alternatively, for deploying on a modified uneven terrain you an use
+
+```bash
+/start_simulation.sh uneven_test
+```
+
+Keep this terminal and the MuJoCo window open.
+
+
+## 2. Select policies from Terminal 2
+
+```bash
+POLICY_1="/absolute/path/to/policy_1.pt"
+POLICY_2="/absolute/path/to/policy_2.pt"
+```
+
+This set of commands if for systematization. However, you can always use: "logs/hv-g1-manager_g1_original_rewards_80kmodel_0080000.onnx". Each PT must have a same-name ONNX beside it:
+
+```text
+policy_1.pt
+policy_1.onnx
+policy_2.pt
+policy_2.onnx
+```
+
+ONNX paths can also be supplied directly.
+
+
+## 3. Deploy policies
+
+```bash
+./scripts/pt_deploy.sh "$POLICY_1" "$POLICY_2"
+```
+
+Policy 1 starts as the primary. Press `x` to switch.
+
+## Controls
+
+```text
+]       Activate policy actions
+o       Stop policy actions
+i       Default pose
+=       Toggle walking/standing
+w / s   Forward/backward
+a / d   Lateral movement
+q / e   Rotation
+z       Zero velocity
+x       Switch policy 1 / policy 2
+```
+
+## Single-policy use
+
+```bash
+./scripts/pt_deploy.sh model.pt
+```
+
+With one supplied policy, `x` switches between that policy and HoloSoma’s bundled safety policy.
+
+## MuJoCo window controls
+
+These keys work when the MuJoCo window is focused:
+
+```text
+7           Decrease elastic-band length
+8           Increase elastic-band length
+9           Enable/disable elastic band
+BACKSPACE   Reset simulation
+```
+## Safe shutdown
+
+In the policy terminal:
+
+```text
+o (for stopping the policy)
+Ctrl+C (in both terminals)
+```
+
+Do not rely on closing only the MuJoCo window as the policy process may continue running.
+
+# Practical tips
+
+- Prefer `.onnx` for deployment.
+- The wrapper accepts `.pt` only when a same-name `.onnx` exists beside it.
+- Start the simulator before starting the policy.
+- Keep the policy terminal focused when using keyboard controls.
+- Use `z` to zero velocity before stopping the controller.
+- Use `o` if the robot behaves  weird unexpectedly.
+- Avoid running multiple policy or simulator processes simultaneously.
+- Runtime logs are stored under:
+
+```text
+logs/runtime/
+```
+
+- Check for remaining processes with:
+
+```bash
+pgrep -af '[r]un_policy\.py|[r]un_sim\.py'
+```
+
+- The policy wrapper uses the loopback interface `lo`, matching the validated local MuJoCo deployment workflow.
