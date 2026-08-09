@@ -11,8 +11,12 @@ Project Report
 Team Members:
 - Protas, Maria.
 - Ruiz, Ricardo.
+
+
 Course: Neuromorphic ControlTerm: Summer 2026
+
 Institution: University of Osnabrück
+
 Submission: Final Project Report
 
 
