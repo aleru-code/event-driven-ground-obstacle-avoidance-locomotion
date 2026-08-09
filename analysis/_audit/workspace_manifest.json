@@ -1,0 +1,66 @@
+{
+  "analysis_dir": "/home/aleru/Projects/holosoma/analysis",
+  "file_count": 6,
+  "files": [
+    {
+      "relative_path": "00_inventory_analysis_workspace.py",
+      "absolute_path": "/home/aleru/Projects/holosoma/analysis/00_inventory_analysis_workspace.py",
+      "classification": "unclassified",
+      "role": "analysis_script",
+      "suffix": ".py",
+      "size_bytes": 6146,
+      "mtime_ns": 1786298819863923442,
+      "sha256": "2f1ecd1a290b439b8dd237a2e2d45c7ade8e87104a3b5133db4cc77bb37c7c72"
+    },
+    {
+      "relative_path": "01_audit_checkpoints.py",
+      "absolute_path": "/home/aleru/Projects/holosoma/analysis/01_audit_checkpoints.py",
+      "classification": "unclassified",
+      "role": "analysis_script",
+      "suffix": ".py",
+      "size_bytes": 6564,
+      "mtime_ns": 1786290382000000000,
+      "sha256": "82261c7475c5a1273415f8ce6955c7b60e09a1fedf2602a8a1dfa53755638c89"
+    },
+    {
+      "relative_path": "02_extract_training.py",
+      "absolute_path": "/home/aleru/Projects/holosoma/analysis/02_extract_training.py",
+      "classification": "unclassified",
+      "role": "analysis_script",
+      "suffix": ".py",
+      "size_bytes": 7817,
+      "mtime_ns": 1786290382000000000,
+      "sha256": "4d30e75eb9710ff95bd9a43aa91a592989ba05a3be22a2d9ddd9b4cd7b72829e"
+    },
+    {
+      "relative_path": "03_compare_experiments.py",
+      "absolute_path": "/home/aleru/Projects/holosoma/analysis/03_compare_experiments.py",
+      "classification": "unclassified",
+      "role": "analysis_script",
+      "suffix": ".py",
+      "size_bytes": 5910,
+      "mtime_ns": 1786290382000000000,
+      "sha256": "cfa820651470c02f1aa7cf806a2ba8d369757b7cc3f02369f7451624cf903b4b"
+    },
+    {
+      "relative_path": "04_control_metrics.py",
+      "absolute_path": "/home/aleru/Projects/holosoma/analysis/04_control_metrics.py",
+      "classification": "unclassified",
+      "role": "analysis_script",
+      "suffix": ".py",
+      "size_bytes": 6338,
+      "mtime_ns": 1786290382000000000,
+      "sha256": "030dabb0df6cebb91fe2b146cdce237a1e1ac2cf53d9218dcf0f60eb2b50e5f3"
+    },
+    {
+      "relative_path": "README.md",
+      "absolute_path": "/home/aleru/Projects/holosoma/analysis/README.md",
+      "classification": "unclassified",
+      "role": "documentation",
+      "suffix": ".md",
+      "size_bytes": 4344,
+      "mtime_ns": 1786290382000000000,
+      "sha256": "4ba1fdb0849efd096585213a442010e2611c3e9429ddc9f410f3a89208e5ceff"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "rows": 500,
+  "vx_rms": 0.008916161723637035,
+  "vy_rms": 0.00758652641069866,
+  "wz_rms": 0.0215996297297316,
+  "roll_rms": 0.045161706097415946,
+  "pitch_rms": 0.036312131989970436,
+  "base_height_mean": 0.7428226753473282,
+  "base_height_std": 0.0031419163897679434,
+  "left_hip_roll_abs_mean": 0.18447404347360133,
+  "left_hip_roll_abs_p95": 0.1920633152127266,
+  "right_hip_roll_abs_mean": 0.10664597517251968,
+  "right_hip_roll_abs_p95": 0.11046846061944962,
+  "stance_mean": 0.23755383777618408,
+  "stance_p95": 0.24039641618728638,
+  "fall_or_reset_count": 0,
+  "action_rms": 0.3547440506466015,
+  "action_peak_abs": 1.0063360929489136,
+  "action_rate_rms_per_step": 0.00895494041832567,
+  "action_total_variation": 4.502756265665792
+}

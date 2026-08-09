@@ -1,0 +1,1279 @@
+{
+  "event_file": "/home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/events.out.tfevents.1786291069.aleru-Predator-PHN16-71.1482357.0",
+  "event_file_size_bytes": 21582266,
+  "event_file_sha256": "9b402fa418333ca04587ac4284605aaeeedb4e6a6390ad798e8f4f5212717ead",
+  "scalar_tags": [
+    "Env/action_clip_frac",
+    "Env/average_episode_length",
+    "Env/penalty_scale",
+    "Episode/rew_alive",
+    "Episode/rew_feet_phase",
+    "Episode/rew_penalty_action_rate",
+    "Episode/rew_penalty_ang_vel_xy",
+    "Episode/rew_penalty_close_feet_xy",
+    "Episode/rew_penalty_feet_ori",
+    "Episode/rew_penalty_orientation",
+    "Episode/rew_pose",
+    "Episode/rew_tracking_ang_vel",
+    "Episode/rew_tracking_lin_vel",
+    "Loss/action_std",
+    "Loss/actor_grad_norm",
+    "Loss/actor_loss",
+    "Loss/alpha_loss",
+    "Loss/alpha_value",
+    "Loss/buffer_rewards",
+    "Loss/critic_grad_norm",
+    "Loss/env_rewards",
+    "Loss/policy_entropy",
+    "Loss/qf_loss",
+    "Loss/qf_max",
+    "Loss/qf_min",
+    "Perf/collection_time",
+    "Perf/learning_time",
+    "Perf/total_fps",
+    "RawEpisode/raw_rew_alive",
+    "RawEpisode/raw_rew_feet_phase",
+    "RawEpisode/raw_rew_penalty_action_rate",
+    "RawEpisode/raw_rew_penalty_ang_vel_xy",
+    "RawEpisode/raw_rew_penalty_close_feet_xy",
+    "RawEpisode/raw_rew_penalty_feet_ori",
+    "RawEpisode/raw_rew_penalty_orientation",
+    "RawEpisode/raw_rew_pose",
+    "RawEpisode/raw_rew_tracking_ang_vel",
+    "RawEpisode/raw_rew_tracking_lin_vel",
+    "Train/mean_episode_length",
+    "Train/mean_episode_length/time",
+    "Train/mean_reward",
+    "Train/mean_reward/time",
+    "Train/num_samples"
+  ],
+  "tensor_tags": [],
+  "inventory": [
+    {
+      "type": "scalar",
+      "tag": "Env/action_clip_frac",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 0.0,
+      "value_max": 0.0
+    },
+    {
+      "type": "scalar",
+      "tag": "Env/average_episode_length",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 46.41914367675781,
+      "value_max": 996.0138549804688
+    },
+    {
+      "type": "scalar",
+      "tag": "Env/penalty_scale",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 0.5,
+      "value_max": 1.0
+    },
+    {
+      "type": "scalar",
+      "tag": "Episode/rew_alive",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 0.4494956433773041,
+      "value_max": 10.009905815124512
+    },
+    {
+      "type": "scalar",
+      "tag": "Episode/rew_feet_phase",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 0.11697059124708176,
+      "value_max": 4.9406352043151855
+    },
+    {
+      "type": "scalar",
+      "tag": "Episode/rew_penalty_action_rate",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": -31.856521606445312,
+      "value_max": -0.12599027156829834
+    },
+    {
+      "type": "scalar",
+      "tag": "Episode/rew_penalty_ang_vel_xy",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": -1.768624186515808,
+      "value_max": -0.03456363081932068
+    },
+    {
+      "type": "scalar",
+      "tag": "Episode/rew_penalty_close_feet_xy",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": -0.4199998378753662,
+      "value_max": 0.0
+    },
+    {
+      "type": "scalar",
+      "tag": "Episode/rew_penalty_feet_ori",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": -1.0739860534667969,
+      "value_max": -0.06876496225595474
+    },
+    {
+      "type": "scalar",
+      "tag": "Episode/rew_penalty_orientation",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": -0.30015134811401367,
+      "value_max": -0.010928316973149776
+    },
+    {
+      "type": "scalar",
+      "tag": "Episode/rew_pose",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": -7.237631797790527,
+      "value_max": -0.12121159583330154
+    },
+    {
+      "type": "scalar",
+      "tag": "Episode/rew_tracking_ang_vel",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 0.010960410349071026,
+      "value_max": 0.9609453082084656
+    },
+    {
+      "type": "scalar",
+      "tag": "Episode/rew_tracking_lin_vel",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 0.010607874020934105,
+      "value_max": 1.7798458337783813
+    },
+    {
+      "type": "scalar",
+      "tag": "Loss/action_std",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 0.044726498425006866,
+      "value_max": 0.14445573091506958
+    },
+    {
+      "type": "scalar",
+      "tag": "Loss/actor_grad_norm",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 0.0,
+      "value_max": 0.0
+    },
+    {
+      "type": "scalar",
+      "tag": "Loss/actor_loss",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": -7.002414226531982,
+      "value_max": 5.772271156311035
+    },
+    {
+      "type": "scalar",
+      "tag": "Loss/alpha_loss",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": -0.01651146449148655,
+      "value_max": 0.03687604144215584
+    },
+    {
+      "type": "scalar",
+      "tag": "Loss/alpha_value",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 0.0008814398315735161,
+      "value_max": 0.008880795910954475
+    },
+    {
+      "type": "scalar",
+      "tag": "Loss/buffer_rewards",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": -0.6194745898246765,
+      "value_max": 0.19149275124073029
+    },
+    {
+      "type": "scalar",
+      "tag": "Loss/critic_grad_norm",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 0.0,
+      "value_max": 0.0
+    },
+    {
+      "type": "scalar",
+      "tag": "Loss/env_rewards",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": -1.7137982845306396,
+      "value_max": 0.2025376856327057
+    },
+    {
+      "type": "scalar",
+      "tag": "Loss/policy_entropy",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": -8.0498046875,
+      "value_max": 37.862464904785156
+    },
+    {
+      "type": "scalar",
+      "tag": "Loss/qf_loss",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 3.4833648204803467,
+      "value_max": 9.116317749023438
+    },
+    {
+      "type": "scalar",
+      "tag": "Loss/qf_max",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": -0.5028344392776489,
+      "value_max": 12.439632415771484
+    },
+    {
+      "type": "scalar",
+      "tag": "Loss/qf_min",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": -20.000003814697266,
+      "value_max": -0.8330628275871277
+    },
+    {
+      "type": "scalar",
+      "tag": "Perf/collection_time",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 0.2592569887638092,
+      "value_max": 18.056842803955078
+    },
+    {
+      "type": "scalar",
+      "tag": "Perf/learning_time",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 0.33583828806877136,
+      "value_max": 0.5317087769508362
+    },
+    {
+      "type": "scalar",
+      "tag": "Perf/total_fps",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 277.0,
+      "value_max": 8592.0
+    },
+    {
+      "type": "scalar",
+      "tag": "RawEpisode/raw_rew_alive",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 2.247479200363159,
+      "value_max": 50.05000305175781
+    },
+    {
+      "type": "scalar",
+      "tag": "RawEpisode/raw_rew_feet_phase",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 1.169706106185913,
+      "value_max": 49.40632629394531
+    },
+    {
+      "type": "scalar",
+      "tag": "RawEpisode/raw_rew_penalty_action_rate",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 6.299513816833496,
+      "value_max": 796.4130249023438
+    },
+    {
+      "type": "scalar",
+      "tag": "RawEpisode/raw_rew_penalty_ang_vel_xy",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 3.4563636779785156,
+      "value_max": 88.43119812011719
+    },
+    {
+      "type": "scalar",
+      "tag": "RawEpisode/raw_rew_penalty_close_feet_xy",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 0.0,
+      "value_max": 2.1000001430511475
+    },
+    {
+      "type": "scalar",
+      "tag": "RawEpisode/raw_rew_penalty_feet_ori",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 1.375299334526062,
+      "value_max": 14.219050407409668
+    },
+    {
+      "type": "scalar",
+      "tag": "RawEpisode/raw_rew_penalty_orientation",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 0.10276811569929123,
+      "value_max": 2.4039576053619385
+    },
+    {
+      "type": "scalar",
+      "tag": "RawEpisode/raw_rew_pose",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 24.24232292175293,
+      "value_max": 723.7632446289062
+    },
+    {
+      "type": "scalar",
+      "tag": "RawEpisode/raw_rew_tracking_ang_vel",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 0.36534708738327026,
+      "value_max": 32.03152084350586
+    },
+    {
+      "type": "scalar",
+      "tag": "RawEpisode/raw_rew_tracking_lin_vel",
+      "count": 7893,
+      "unique_steps": 7893,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10.0,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 0.99341104916371,
+      "finite_values": 7893,
+      "value_min": 0.265196830034256,
+      "value_max": 44.49614715576172
+    },
+    {
+      "type": "scalar",
+      "tag": "Train/mean_episode_length",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 46.06999969482422,
+      "value_max": 1001.0
+    },
+    {
+      "type": "scalar",
+      "tag": "Train/mean_episode_length/time",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 46.06999969482422,
+      "value_max": 1001.0
+    },
+    {
+      "type": "scalar",
+      "tag": "Train/mean_reward",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": -56.746849060058594,
+      "value_max": 153.1913299560547
+    },
+    {
+      "type": "scalar",
+      "tag": "Train/mean_reward/time",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": -56.746849060058594,
+      "value_max": 153.1913299560547
+    },
+    {
+      "type": "scalar",
+      "tag": "Train/num_samples",
+      "count": 7946,
+      "unique_steps": 7946,
+      "first_step": 550,
+      "last_step": 80000,
+      "median_step_delta": 10,
+      "mode_step_delta": 10,
+      "mode_step_delta_fraction": 1.0,
+      "finite_values": 7946,
+      "value_min": 5120.0,
+      "value_max": 40683520.0
+    }
+  ],
+  "mapping_candidates": {
+    "mean_reward": [
+      {
+        "tag": "Train/mean_reward",
+        "score": 90
+      },
+      {
+        "tag": "Train/mean_reward/time",
+        "score": 75
+      },
+      {
+        "tag": "Loss/buffer_rewards",
+        "score": 25
+      },
+      {
+        "tag": "Loss/env_rewards",
+        "score": 25
+      },
+      {
+        "tag": "Train/mean_episode_length",
+        "score": 25
+      },
+      {
+        "tag": "Train/mean_episode_length/time",
+        "score": 25
+      }
+    ],
+    "mean_episode_length": [
+      {
+        "tag": "Train/mean_episode_length",
+        "score": 90
+      },
+      {
+        "tag": "Train/mean_episode_length/time",
+        "score": 75
+      },
+      {
+        "tag": "Env/average_episode_length",
+        "score": 33
+      },
+      {
+        "tag": "Episode/rew_alive",
+        "score": 16
+      },
+      {
+        "tag": "Episode/rew_feet_phase",
+        "score": 16
+      },
+      {
+        "tag": "Episode/rew_penalty_action_rate",
+        "score": 16
+      },
+      {
+        "tag": "Episode/rew_penalty_ang_vel_xy",
+        "score": 16
+      },
+      {
+        "tag": "Episode/rew_penalty_close_feet_xy",
+        "score": 16
+      }
+    ],
+    "env_average_episode_length": [
+      {
+        "tag": "Env/average_episode_length",
+        "score": 100
+      },
+      {
+        "tag": "Train/mean_episode_length",
+        "score": 33
+      },
+      {
+        "tag": "Train/mean_episode_length/time",
+        "score": 33
+      },
+      {
+        "tag": "Episode/rew_alive",
+        "score": 16
+      },
+      {
+        "tag": "Episode/rew_feet_phase",
+        "score": 16
+      },
+      {
+        "tag": "Episode/rew_penalty_action_rate",
+        "score": 16
+      },
+      {
+        "tag": "Episode/rew_penalty_ang_vel_xy",
+        "score": 16
+      },
+      {
+        "tag": "Episode/rew_penalty_close_feet_xy",
+        "score": 16
+      }
+    ],
+    "tracking_lin_vel": [
+      {
+        "tag": "Episode/rew_tracking_lin_vel",
+        "score": 90
+      },
+      {
+        "tag": "RawEpisode/raw_rew_tracking_lin_vel",
+        "score": 90
+      },
+      {
+        "tag": "Episode/rew_tracking_ang_vel",
+        "score": 37
+      },
+      {
+        "tag": "RawEpisode/raw_rew_tracking_ang_vel",
+        "score": 37
+      },
+      {
+        "tag": "Episode/rew_penalty_ang_vel_xy",
+        "score": 25
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_ang_vel_xy",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_alive",
+        "score": 12
+      },
+      {
+        "tag": "Episode/rew_feet_phase",
+        "score": 12
+      }
+    ],
+    "tracking_ang_vel": [
+      {
+        "tag": "Episode/rew_tracking_ang_vel",
+        "score": 90
+      },
+      {
+        "tag": "RawEpisode/raw_rew_tracking_ang_vel",
+        "score": 90
+      },
+      {
+        "tag": "Episode/rew_penalty_ang_vel_xy",
+        "score": 37
+      },
+      {
+        "tag": "Episode/rew_tracking_lin_vel",
+        "score": 37
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_ang_vel_xy",
+        "score": 37
+      },
+      {
+        "tag": "RawEpisode/raw_rew_tracking_lin_vel",
+        "score": 37
+      },
+      {
+        "tag": "Episode/rew_alive",
+        "score": 12
+      },
+      {
+        "tag": "Episode/rew_feet_phase",
+        "score": 12
+      }
+    ],
+    "penalty_ang_vel_xy": [
+      {
+        "tag": "Episode/rew_penalty_ang_vel_xy",
+        "score": 90
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_ang_vel_xy",
+        "score": 90
+      },
+      {
+        "tag": "Episode/rew_tracking_ang_vel",
+        "score": 37
+      },
+      {
+        "tag": "RawEpisode/raw_rew_tracking_ang_vel",
+        "score": 37
+      },
+      {
+        "tag": "Episode/rew_penalty_action_rate",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_close_feet_xy",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_feet_ori",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_orientation",
+        "score": 25
+      }
+    ],
+    "penalty_orientation": [
+      {
+        "tag": "Episode/rew_penalty_orientation",
+        "score": 90
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_orientation",
+        "score": 90
+      },
+      {
+        "tag": "Episode/rew_penalty_action_rate",
+        "score": 33
+      },
+      {
+        "tag": "Episode/rew_penalty_ang_vel_xy",
+        "score": 33
+      },
+      {
+        "tag": "Episode/rew_penalty_close_feet_xy",
+        "score": 33
+      },
+      {
+        "tag": "Episode/rew_penalty_feet_ori",
+        "score": 33
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_action_rate",
+        "score": 33
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_ang_vel_xy",
+        "score": 33
+      }
+    ],
+    "penalty_action_rate": [
+      {
+        "tag": "Episode/rew_penalty_action_rate",
+        "score": 90
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_action_rate",
+        "score": 90
+      },
+      {
+        "tag": "Episode/rew_penalty_ang_vel_xy",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_close_feet_xy",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_feet_ori",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_orientation",
+        "score": 25
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_ang_vel_xy",
+        "score": 25
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_close_feet_xy",
+        "score": 25
+      }
+    ],
+    "feet_phase": [
+      {
+        "tag": "Episode/rew_feet_phase",
+        "score": 90
+      },
+      {
+        "tag": "RawEpisode/raw_rew_feet_phase",
+        "score": 90
+      },
+      {
+        "tag": "Episode/rew_penalty_close_feet_xy",
+        "score": 33
+      },
+      {
+        "tag": "Episode/rew_penalty_feet_ori",
+        "score": 33
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_close_feet_xy",
+        "score": 33
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_feet_ori",
+        "score": 33
+      },
+      {
+        "tag": "Episode/rew_alive",
+        "score": 16
+      },
+      {
+        "tag": "Episode/rew_penalty_action_rate",
+        "score": 16
+      }
+    ],
+    "pose": [
+      {
+        "tag": "Episode/rew_pose",
+        "score": 90
+      },
+      {
+        "tag": "RawEpisode/raw_rew_pose",
+        "score": 90
+      },
+      {
+        "tag": "Episode/rew_alive",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_feet_phase",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_action_rate",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_ang_vel_xy",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_close_feet_xy",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_feet_ori",
+        "score": 25
+      }
+    ],
+    "penalty_close_feet_xy": [
+      {
+        "tag": "Episode/rew_penalty_close_feet_xy",
+        "score": 90
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_close_feet_xy",
+        "score": 90
+      },
+      {
+        "tag": "Episode/rew_penalty_feet_ori",
+        "score": 37
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_feet_ori",
+        "score": 37
+      },
+      {
+        "tag": "Episode/rew_feet_phase",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_action_rate",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_ang_vel_xy",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_orientation",
+        "score": 25
+      }
+    ],
+    "penalty_feet_ori": [
+      {
+        "tag": "Episode/rew_penalty_feet_ori",
+        "score": 90
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_feet_ori",
+        "score": 90
+      },
+      {
+        "tag": "Episode/rew_penalty_close_feet_xy",
+        "score": 37
+      },
+      {
+        "tag": "Episode/rew_penalty_orientation",
+        "score": 37
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_close_feet_xy",
+        "score": 37
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_orientation",
+        "score": 37
+      },
+      {
+        "tag": "Episode/rew_feet_phase",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_action_rate",
+        "score": 25
+      }
+    ],
+    "alive": [
+      {
+        "tag": "Episode/rew_alive",
+        "score": 90
+      },
+      {
+        "tag": "RawEpisode/raw_rew_alive",
+        "score": 90
+      },
+      {
+        "tag": "Episode/rew_feet_phase",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_action_rate",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_ang_vel_xy",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_close_feet_xy",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_feet_ori",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_orientation",
+        "score": 25
+      }
+    ],
+    "actor_loss": [
+      {
+        "tag": "Loss/actor_loss",
+        "score": 90
+      },
+      {
+        "tag": "Loss/actor_grad_norm",
+        "score": 50
+      },
+      {
+        "tag": "Loss/action_std",
+        "score": 25
+      },
+      {
+        "tag": "Loss/alpha_loss",
+        "score": 25
+      },
+      {
+        "tag": "Loss/alpha_value",
+        "score": 25
+      },
+      {
+        "tag": "Loss/buffer_rewards",
+        "score": 25
+      },
+      {
+        "tag": "Loss/critic_grad_norm",
+        "score": 25
+      },
+      {
+        "tag": "Loss/env_rewards",
+        "score": 25
+      }
+    ],
+    "qf_loss": [
+      {
+        "tag": "Loss/qf_loss",
+        "score": 90
+      },
+      {
+        "tag": "Loss/action_std",
+        "score": 50
+      },
+      {
+        "tag": "Loss/actor_grad_norm",
+        "score": 50
+      },
+      {
+        "tag": "Loss/actor_loss",
+        "score": 50
+      },
+      {
+        "tag": "Loss/alpha_loss",
+        "score": 50
+      },
+      {
+        "tag": "Loss/alpha_value",
+        "score": 50
+      },
+      {
+        "tag": "Loss/buffer_rewards",
+        "score": 50
+      },
+      {
+        "tag": "Loss/critic_grad_norm",
+        "score": 50
+      }
+    ],
+    "qf_max": [
+      {
+        "tag": "Loss/qf_max",
+        "score": 90
+      }
+    ],
+    "qf_min": [
+      {
+        "tag": "Loss/qf_min",
+        "score": 90
+      }
+    ],
+    "alpha_loss": [
+      {
+        "tag": "Loss/alpha_loss",
+        "score": 90
+      },
+      {
+        "tag": "Loss/alpha_value",
+        "score": 50
+      },
+      {
+        "tag": "Loss/action_std",
+        "score": 25
+      },
+      {
+        "tag": "Loss/actor_grad_norm",
+        "score": 25
+      },
+      {
+        "tag": "Loss/actor_loss",
+        "score": 25
+      },
+      {
+        "tag": "Loss/buffer_rewards",
+        "score": 25
+      },
+      {
+        "tag": "Loss/critic_grad_norm",
+        "score": 25
+      },
+      {
+        "tag": "Loss/env_rewards",
+        "score": 25
+      }
+    ],
+    "alpha_value": [
+      {
+        "tag": "Loss/alpha_value",
+        "score": 90
+      },
+      {
+        "tag": "Loss/alpha_loss",
+        "score": 75
+      }
+    ],
+    "policy_entropy": [
+      {
+        "tag": "Loss/policy_entropy",
+        "score": 90
+      }
+    ],
+    "action_std": [
+      {
+        "tag": "Loss/action_std",
+        "score": 90
+      },
+      {
+        "tag": "Env/action_clip_frac",
+        "score": 25
+      },
+      {
+        "tag": "Episode/rew_penalty_action_rate",
+        "score": 25
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_action_rate",
+        "score": 25
+      }
+    ],
+    "env_rewards": [
+      {
+        "tag": "Loss/env_rewards",
+        "score": 90
+      },
+      {
+        "tag": "Env/action_clip_frac",
+        "score": 25
+      },
+      {
+        "tag": "Env/average_episode_length",
+        "score": 25
+      },
+      {
+        "tag": "Env/penalty_scale",
+        "score": 25
+      },
+      {
+        "tag": "Loss/buffer_rewards",
+        "score": 25
+      }
+    ],
+    "action_clip_frac": [
+      {
+        "tag": "Env/action_clip_frac",
+        "score": 90
+      },
+      {
+        "tag": "Episode/rew_penalty_action_rate",
+        "score": 16
+      },
+      {
+        "tag": "Loss/action_std",
+        "score": 16
+      },
+      {
+        "tag": "RawEpisode/raw_rew_penalty_action_rate",
+        "score": 16
+      }
+    ]
+  }
+}

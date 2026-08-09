@@ -1,0 +1,17 @@
+step,original_raw_pose,tuned_raw_pose,interpretation
+5000,54.43598648071289,66.88629241943359,not a common posture metric; internal pose weighting changed
+10000,209.82432373046876,99.54363586425781,not a common posture metric; internal pose weighting changed
+15000,132.06401718139648,168.18045303344726,not a common posture metric; internal pose weighting changed
+20000,146.89445861816407,140.37775970458983,not a common posture metric; internal pose weighting changed
+25000,153.2509014892578,135.5053224182129,not a common posture metric; internal pose weighting changed
+30000,150.88837783813477,140.26971725463866,not a common posture metric; internal pose weighting changed
+35000,165.91267181396483,155.1640528464804,not a common posture metric; internal pose weighting changed
+40000,142.69721893310546,156.50705516581633,not a common posture metric; internal pose weighting changed
+45000,146.40767367680868,161.4390389578683,not a common posture metric; internal pose weighting changed
+50000,136.75833768260722,155.92286254882814,not a common posture metric; internal pose weighting changed
+55000,143.11475637007732,176.92235813584438,not a common posture metric; internal pose weighting changed
+60000,137.98224670410156,156.89074411197583,not a common posture metric; internal pose weighting changed
+65000,142.81161705652872,154.9545899963379,not a common posture metric; internal pose weighting changed
+70000,150.0206608581543,153.90103974634286,not a common posture metric; internal pose weighting changed
+75000,146.63161849975586,156.90252655029298,not a common posture metric; internal pose weighting changed
+80000,143.0333106994629,157.31050732670997,not a common posture metric; internal pose weighting changed

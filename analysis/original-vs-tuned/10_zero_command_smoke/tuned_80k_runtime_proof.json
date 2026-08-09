@@ -1,0 +1,119 @@
+{
+  "backend_type": "holosoma.simulator.mujoco.backends.classic_backend.ClassicBackend",
+  "simulator_type": "holosoma.simulator.mujoco.mujoco.MuJoCo",
+  "num_envs": 1,
+  "control_dt": 0.02,
+  "root_state_view_type": "holosoma.simulator.mujoco.tensor_views.MujocoRootStateView",
+  "root_state_view_shape": [
+    1,
+    13
+  ],
+  "root_state_index_type": "torch.Tensor",
+  "dof_pos_view_type": "holosoma.simulator.mujoco.tensor_views.MujocoView",
+  "dof_pos_view_shape": [
+    1,
+    29
+  ],
+  "dof_pos_index_type": "torch.Tensor",
+  "rigid_body_pos_type": "torch.Tensor",
+  "rigid_body_pos_shape": [
+    1,
+    33,
+    3
+  ],
+  "classic_qpos_type": "numpy.ndarray",
+  "classic_qpos_shape": [
+    36
+  ],
+  "classic_qvel_type": "numpy.ndarray",
+  "classic_qvel_shape": [
+    35
+  ],
+  "randomization_manager_terms": {
+    "setup": [],
+    "reset": [],
+    "step": [],
+    "state": [],
+    "failed": []
+  },
+  "randomization_ignore_unsupported": false,
+  "runtime_randomization_flags": {
+    "_randomize_ctrl_delay": false,
+    "_randomize_push_robots": false,
+    "_randomize_dof_pos_bias": false,
+    "_randomize_base_com": false,
+    "_randomize_link_mass": false,
+    "_randomize_base_mass": false,
+    "_randomize_friction": false
+  },
+  "observation_noise_enabled": {
+    "actor_obs": false,
+    "critic_obs": false
+  },
+  "action_delay_enabled": false,
+  "torque_rfi_enabled": false,
+  "kp_scale_min": 1.0,
+  "kp_scale_max": 1.0,
+  "kd_scale_min": 1.0,
+  "kd_scale_max": 1.0,
+  "deterministic_reset_installed": true,
+  "reset_event_count": 0,
+  "command_max_abs_before_rollout": 0.0,
+  "terrain_config_mesh_type": "plane",
+  "terrain_runtime_mesh_type": "plane",
+  "terrain_spawn_randomize_tiles": false,
+  "terrain_spawn_xy_offset_range": 0.0,
+  "compiled_terrain_geom_name": "floor",
+  "compiled_terrain_geom_id": 0,
+  "compiled_terrain_geom_type": 0,
+  "compiled_plane_geom_type": 0,
+  "compiled_terrain_is_plane": true,
+  "compiled_model_nhfield": 0,
+  "policy_name": "tuned_80k",
+  "checkpoint_label": "Tuned80k",
+  "checkpoint_path": "/home/aleru/Projects/holosoma/logs/hv-g1-manager/20260808_201040-g1_29dof_fast_sac_tuned_v1_80k_resume50k-locomotion/model_0080000.pt",
+  "checkpoint_sha256": "6256ed3d1ee14b4798cab404a7305bd7bfa2b2e234feec6981c3abf8c3b17071",
+  "analysis_script_path": "/home/aleru/Projects/holosoma/analysis/13_zero_command_rollout.py",
+  "analysis_script_sha256": "2b0dae6a3ed1e49e34958c9d9e85059bfdf10ecb716a4c445f242d06d141d51b",
+  "seed": 424242,
+  "runtime_proof_status": "PASS",
+  "telemetry_validation": {
+    "expected_rows": 500,
+    "captured_rows": 500,
+    "control_steps_contiguous": true,
+    "finite_required_telemetry": true,
+    "command_max_abs": 0.0,
+    "first_timestamp": 0.02,
+    "final_timestamp": 10.0,
+    "expected_duration_s": 10.0,
+    "telemetry_sources": [
+      "native_post_physics_pre_reset"
+    ],
+    "reset_count": 0,
+    "termination_reason_counts": {},
+    "policy_names": [
+      "tuned_80k"
+    ],
+    "checkpoint_labels": [
+      "Tuned80k"
+    ]
+  },
+  "runtime_randomization_manager_terms_after": {
+    "setup": [],
+    "reset": [],
+    "step": [],
+    "state": [],
+    "failed": []
+  },
+  "command_max_abs_after_rollout": 0.0,
+  "artifacts": {
+    "telemetry_csv": "/home/aleru/Projects/holosoma/analysis/original-vs-tuned/10_zero_command_smoke/tuned_80k_zero_command_telemetry.csv",
+    "telemetry_csv_sha256": "f24b4d7c3b3afbed5ee4865ce0c9062c5eca646aa660b564550ac027c489ea96",
+    "summary_json": "/home/aleru/Projects/holosoma/analysis/original-vs-tuned/10_zero_command_smoke/tuned_80k_zero_command_summary.json",
+    "summary_json_sha256": "a15b4a5bfdc4870ea505d6c3912095f24c05b9c454723b90db62396a8e67eb70",
+    "validation_json": "/home/aleru/Projects/holosoma/analysis/original-vs-tuned/10_zero_command_smoke/tuned_80k_zero_command_validation.json",
+    "validation_json_sha256": "e6447fc05c25d5e333b37b23b2826799410370f387de3e785cfee00657a115da",
+    "runtime_config_changes_json": "/home/aleru/Projects/holosoma/analysis/original-vs-tuned/10_zero_command_smoke/tuned_80k_runtime_config_changes.json",
+    "runtime_config_changes_json_sha256": "008d9ef85d79d993b6a34438bb9a27d9303daf28433375eb1da437da0de27483"
+  }
+}

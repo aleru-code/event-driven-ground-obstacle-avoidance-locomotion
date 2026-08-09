@@ -1,0 +1,14 @@
+{
+  "original_summary": "/home/aleru/Projects/holosoma/analysis/original-vs-tuned/03_original_dataset/original_checkpoint_summary_5k_80k.csv",
+  "tuned_summary": "/home/aleru/Projects/holosoma/analysis/original-vs-tuned/05_tuned_tensorboard_dataset/tuned_checkpoint_summary_tensorboard_5k_80k.csv",
+  "comparison_type": "descriptive training diagnostics",
+  "fixed_budget_checkpoint": 80000,
+  "checkpoint_window": "checkpoint - 500 < iteration <= checkpoint",
+  "cross_run_total_reward_comparable": false,
+  "cross_run_weighted_tracking_comparable": false,
+  "cross_run_raw_linear_tracking_comparable": true,
+  "cross_run_raw_angular_tracking_comparable": true,
+  "cross_run_raw_pose_comparable": false,
+  "inferential_statistics_used": false,
+  "deployment_required_for_behavioral_conclusion": true
+}

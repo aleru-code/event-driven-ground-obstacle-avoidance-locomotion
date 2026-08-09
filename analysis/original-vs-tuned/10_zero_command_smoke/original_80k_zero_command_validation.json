@@ -1,0 +1,21 @@
+{
+  "expected_rows": 500,
+  "captured_rows": 500,
+  "control_steps_contiguous": true,
+  "finite_required_telemetry": true,
+  "command_max_abs": 0.0,
+  "first_timestamp": 0.02,
+  "final_timestamp": 10.0,
+  "expected_duration_s": 10.0,
+  "telemetry_sources": [
+    "native_post_physics_pre_reset"
+  ],
+  "reset_count": 0,
+  "termination_reason_counts": {},
+  "policy_names": [
+    "original_80k"
+  ],
+  "checkpoint_labels": [
+    "Original80k"
+  ]
+}

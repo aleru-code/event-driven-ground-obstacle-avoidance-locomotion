@@ -1,0 +1,100 @@
+[
+  {
+    "path": "root.training.headless",
+    "old": "False",
+    "new": "True"
+  },
+  {
+    "path": "root.training.num_envs",
+    "old": "1",
+    "new": "1"
+  },
+  {
+    "path": "root.training.seed",
+    "old": "42",
+    "new": "424242"
+  },
+  {
+    "path": "root.training.max_eval_steps",
+    "old": "None",
+    "new": "500"
+  },
+  {
+    "path": "root.training.export_onnx",
+    "old": "True",
+    "new": "False"
+  },
+  {
+    "path": "root.simulator.config.mujoco_backend",
+    "old": "<MujocoBackend.WARP: 'warp'>",
+    "new": "<MujocoBackend.CLASSIC: 'classic'>"
+  },
+  {
+    "path": "root.eval_overrides.headless",
+    "old": "False",
+    "new": "True"
+  },
+  {
+    "path": "root.eval_overrides.num_envs",
+    "old": "1",
+    "new": "1"
+  },
+  {
+    "path": "root.algo.config.eval_callbacks",
+    "old": "None",
+    "new": "None"
+  },
+  {
+    "path": "root.randomization",
+    "old": {
+      "setup": [
+        "actuator_randomizer_state",
+        "mass_randomizer",
+        "push_randomizer_state",
+        "randomize_base_com_startup",
+        "randomize_friction_startup",
+        "setup_action_delay_buffers",
+        "setup_dof_pos_bias",
+        "setup_torque_rfi"
+      ],
+      "reset": [
+        "actuator_randomizer_state",
+        "configure_torque_rfi",
+        "push_randomizer_state",
+        "randomize_action_delay",
+        "randomize_dof_state",
+        "randomize_push_schedule"
+      ],
+      "step": [
+        "apply_pushes",
+        "push_randomizer_state"
+      ]
+    },
+    "new": {
+      "setup": [],
+      "reset": [],
+      "step": [],
+      "ignore_unsupported": false
+    }
+  },
+  {
+    "path": "root.observation.groups.actor_obs.enable_noise",
+    "old": true,
+    "new": false
+  },
+  {
+    "path": "root.command.setup_terms.locomotion_command.params",
+    "old": "{'command_ranges': {'lin_vel_x': [-1.0, 1.0], 'lin_vel_y': [-1.0, 1.0], 'ang_vel_yaw': [-1.0, 1.0], 'heading': [-3.14, 3.14]}, 'stand_prob': 0.2}",
+    "new": "{'command_ranges': {'lin_vel_x': [0.0, 0.0], 'lin_vel_y': [0.0, 0.0], 'ang_vel_yaw': [0.0, 0.0], 'heading': [0.0, 0.0]}, 'stand_prob': 1.0}"
+  },
+  {
+    "path": "root.command.setup_terms.locomotion_gait.params",
+    "old": "{'gait_period': 1.0, 'gait_period_randomization_width': 0.2}",
+    "new": "{'gait_period': 1.0, 'gait_period_randomization_width': 0.0, 'randomize_phase': False}"
+  },
+  {
+    "path": "root.terrain",
+    "old": "TerrainManagerCfg(terrain_term=TerrainTermCfg(func='holosoma.managers.terrain.terms.locomotion:TerrainLocomotion', static_friction=1.0, dynamic_friction=1.0, restitution=0.0, mesh_type=<MeshType.PLANE: 'plane'>, horizontal_scale=1.0, vertical_scale=0.005, border_size=40, terrain_move_down_ratio=0.0, terrain_move_up_ratio=0.0, terrain_length=8.0, terrain_width=8.0, num_rows=10, num_cols=20, spawn=SpawnCfg(randomize_tiles=False, xy_offset_range=0.0, query_terrain_height=False, use_grid_sampling=False, grid_size=3, grid_spacing=0.2), terrain_config={}, max_slope=0.3, platform_size=2.0, step_width_range=[0.3, 0.4], amplitude_range=[0.01, 0.05], slope_treshold=0.75, obj_file_path='', scale_factor=1.0, name='floor'))",
+    "new": "TERRAIN_DEFAULTS['terrain_locomotion_plane'] with deterministic eval spawn"
+  }
+]

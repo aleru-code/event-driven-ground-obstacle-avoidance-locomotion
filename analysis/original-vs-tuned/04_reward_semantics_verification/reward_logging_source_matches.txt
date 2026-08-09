@@ -1,0 +1,384 @@
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/agents/modules/logging_utils.py
+match_line=136
+132:         if not self.is_main_process:
+133:             return
+134:         self.ep_infos.append(infos["episode"])
+135:         # Also process raw episode data if it exists
+136:         if "raw_episode" in infos:
+137:             self.raw_ep_infos.append(infos["raw_episode"])
+138:         self.cur_reward_sum += rewards
+139:         self.cur_episode_length += 1
+140: 
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/agents/modules/logging_utils.py
+match_line=137
+133:             return
+134:         self.ep_infos.append(infos["episode"])
+135:         # Also process raw episode data if it exists
+136:         if "raw_episode" in infos:
+137:             self.raw_ep_infos.append(infos["raw_episode"])
+138:         self.cur_reward_sum += rewards
+139:         self.cur_episode_length += 1
+140: 
+141:         new_ids = (dones > 0).nonzero(as_tuple=False)
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/agents/modules/logging_utils.py
+match_line=275
+271:                     infotensor = torch.cat((infotensor, ep_info[key].to(self.device)))
+272:                 if len(infotensor) == 0:
+273:                     continue
+274:                 value = torch.mean(infotensor).item()
+275:                 scalars_to_log[f"RawEpisode/{key}"] = value
+276:                 ep_string += f"""{f"Mean raw episode {key}:":>35} {value:.4f}\n"""
+277: 
+278:         return ep_string, scalars_to_log
+279: 
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/agents/fast_sac/fast_sac_agent.py
+match_line=100
+96:                 },
+97:             },
+98:             "episode": info_dict["episode"],
+99:             "episode_all": info_dict["episode_all"],
+100:             "raw_episode": info_dict.get("raw_episode", {}),
+101:             "raw_episode_all": info_dict.get("raw_episode_all", {}),
+102:             "to_log": info_dict["to_log"],
+103:         }
+104:         return actor_obs, rew_buf, reset_buf, extras
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/agents/fast_sac/fast_sac_agent.py
+match_line=101
+97:             },
+98:             "episode": info_dict["episode"],
+99:             "episode_all": info_dict["episode_all"],
+100:             "raw_episode": info_dict.get("raw_episode", {}),
+101:             "raw_episode_all": info_dict.get("raw_episode_all", {}),
+102:             "to_log": info_dict["to_log"],
+103:         }
+104:         return actor_obs, rew_buf, reset_buf, extras
+105: 
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/agents/modules/tests/test_logging_utils.py
+match_line=117
+113:     infos = {
+114:         "episode": {
+115:             "test_metric": torch.tensor([1.0], device=logging_helper.device),
+116:         },
+117:         "raw_episode": {
+118:             "raw_test_metric": torch.tensor([2.0], device=logging_helper.device),
+119:         },
+120:         "to_log": {
+121:             "env_metric": torch.tensor([2.0], device=logging_helper.device),
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/agents/modules/tests/test_logging_utils.py
+match_line=166
+162:     logged_data = mock_wandb.log.call_args[0][0]
+163:     assert "test_prefix/Loss/test_loss" in logged_data
+164:     assert "test_prefix/test_section/test_metric" in logged_data
+165:     assert "test_prefix/Episode/test_metric" in logged_data
+166:     assert "test_prefix/RawEpisode/raw_test_metric" in logged_data
+167:     assert logged_data["global_step"] == 0
+168: 
+169: 
+170: def test_save_checkpoint_artifact(prefixed_logging_helper, mock_wandb, tmp_path):
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/envs/base_task/base_task.py
+match_line=397
+393: 
+394:         # Normalise extras dictionary to contain (possibly empty) sub-sections.
+395:         self.extras["episode"] = reward_extras.get("episode", {})
+396:         self.extras["episode_all"] = reward_extras.get("episode_all", {})
+397:         self.extras["raw_episode"] = reward_extras.get("raw_episode", {})
+398:         self.extras["raw_episode_all"] = reward_extras.get("raw_episode_all", {})
+399: 
+400:         self.extras["time_outs"] = self.time_out_buf
+401: 
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/envs/base_task/base_task.py
+match_line=398
+394:         # Normalise extras dictionary to contain (possibly empty) sub-sections.
+395:         self.extras["episode"] = reward_extras.get("episode", {})
+396:         self.extras["episode_all"] = reward_extras.get("episode_all", {})
+397:         self.extras["raw_episode"] = reward_extras.get("raw_episode", {})
+398:         self.extras["raw_episode_all"] = reward_extras.get("raw_episode_all", {})
+399: 
+400:         self.extras["time_outs"] = self.time_out_buf
+401: 
+402:     ###########################################################################
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/envs/base_task/base_task.py
+match_line=502
+498:             self.obs_buf_dict[obs_key] = torch.clip(obs_val, -clip_limit, clip_limit)
+499: 
+500:     def _compute_reward(self):
+501:         self.rew_buf[:] = self.reward_manager.compute(self.dt)
+502:         self.episode_sums = getattr(self.reward_manager, "episode_sums", {})
+503:         self.episode_sums_raw = getattr(self.reward_manager, "episode_sums_raw", {})
+504: 
+505:     def _compute_observations(self):
+506:         self.obs_buf_dict = self.observation_manager.compute()
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/envs/base_task/base_task.py
+match_line=503
+499: 
+500:     def _compute_reward(self):
+501:         self.rew_buf[:] = self.reward_manager.compute(self.dt)
+502:         self.episode_sums = getattr(self.reward_manager, "episode_sums", {})
+503:         self.episode_sums_raw = getattr(self.reward_manager, "episode_sums_raw", {})
+504: 
+505:     def _compute_observations(self):
+506:         self.obs_buf_dict = self.observation_manager.compute()
+507: 
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=52
+48:         # Buffers for reward tracking
+49:         self._reward_buf = torch.zeros(self.env.num_envs, dtype=torch.float, device=self.device)
+50: 
+51:         # Episode sums for each term (for logging)
+52:         self._episode_sums: dict[str, torch.Tensor] = {}
+53:         self._episode_sums_raw: dict[str, torch.Tensor] = {}
+54:         for term_name in self._term_names:
+55:             self._episode_sums[term_name] = torch.zeros(self.env.num_envs, dtype=torch.float, device=self.device)
+56:             self._episode_sums_raw[term_name] = torch.zeros(self.env.num_envs, dtype=torch.float, device=self.device)
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=53
+49:         self._reward_buf = torch.zeros(self.env.num_envs, dtype=torch.float, device=self.device)
+50: 
+51:         # Episode sums for each term (for logging)
+52:         self._episode_sums: dict[str, torch.Tensor] = {}
+53:         self._episode_sums_raw: dict[str, torch.Tensor] = {}
+54:         for term_name in self._term_names:
+55:             self._episode_sums[term_name] = torch.zeros(self.env.num_envs, dtype=torch.float, device=self.device)
+56:             self._episode_sums_raw[term_name] = torch.zeros(self.env.num_envs, dtype=torch.float, device=self.device)
+57: 
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=55
+51:         # Episode sums for each term (for logging)
+52:         self._episode_sums: dict[str, torch.Tensor] = {}
+53:         self._episode_sums_raw: dict[str, torch.Tensor] = {}
+54:         for term_name in self._term_names:
+55:             self._episode_sums[term_name] = torch.zeros(self.env.num_envs, dtype=torch.float, device=self.device)
+56:             self._episode_sums_raw[term_name] = torch.zeros(self.env.num_envs, dtype=torch.float, device=self.device)
+57: 
+58:     def _initialize_terms(self) -> None:
+59:         """Initialize reward terms and resolve their functions/classes."""
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=56
+52:         self._episode_sums: dict[str, torch.Tensor] = {}
+53:         self._episode_sums_raw: dict[str, torch.Tensor] = {}
+54:         for term_name in self._term_names:
+55:             self._episode_sums[term_name] = torch.zeros(self.env.num_envs, dtype=torch.float, device=self.device)
+56:             self._episode_sums_raw[term_name] = torch.zeros(self.env.num_envs, dtype=torch.float, device=self.device)
+57: 
+58:     def _initialize_terms(self) -> None:
+59:         """Initialize reward terms and resolve their functions/classes."""
+60:         for term_name, term_cfg in self.cfg.terms.items():
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=117
+113:         """Names of active reward terms."""
+114:         return self._term_names
+115: 
+116:     @property
+117:     def episode_sums(self) -> dict[str, torch.Tensor]:
+118:         """Episodic sums for each reward term (scaled)."""
+119:         return self._episode_sums
+120: 
+121:     @property
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=119
+115: 
+116:     @property
+117:     def episode_sums(self) -> dict[str, torch.Tensor]:
+118:         """Episodic sums for each reward term (scaled)."""
+119:         return self._episode_sums
+120: 
+121:     @property
+122:     def episode_sums_raw(self) -> dict[str, torch.Tensor]:
+123:         """Episodic sums for each reward term (raw, unscaled)."""
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=122
+118:         """Episodic sums for each reward term (scaled)."""
+119:         return self._episode_sums
+120: 
+121:     @property
+122:     def episode_sums_raw(self) -> dict[str, torch.Tensor]:
+123:         """Episodic sums for each reward term (raw, unscaled)."""
+124:         return self._episode_sums_raw
+125: 
+126:     def compute(self, dt: float) -> torch.Tensor:
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=124
+120: 
+121:     @property
+122:     def episode_sums_raw(self) -> dict[str, torch.Tensor]:
+123:         """Episodic sums for each reward term (raw, unscaled)."""
+124:         return self._episode_sums_raw
+125: 
+126:     def compute(self, dt: float) -> torch.Tensor:
+127:         """Compute the total reward as a weighted sum of individual terms.
+128: 
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=177
+173:             # Accumulate
+174:             self._reward_buf += rew_scaled
+175: 
+176:             # Track episodic sums
+177:             self._episode_sums[term_name] += rew_scaled
+178:             self._episode_sums_raw[term_name] += rew_raw
+179: 
+180:         # Optionally clip to positive
+181:         if self.cfg.only_positive_rewards:
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=178
+174:             self._reward_buf += rew_scaled
+175: 
+176:             # Track episodic sums
+177:             self._episode_sums[term_name] += rew_scaled
+178:             self._episode_sums_raw[term_name] += rew_raw
+179: 
+180:         # Optionally clip to positive
+181:         if self.cfg.only_positive_rewards:
+182:             self._reward_buf[:] = torch.clip(self._reward_buf, min=0.0)
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=202
+198: 
+199:                 {
+200:                     "episode": {term_name: tensor_per_reset_env},
+201:                     "episode_all": {term_name: tensor_per_all_envs},
+202:                     "raw_episode": {...},
+203:                     "raw_episode_all": {...},
+204:                 }
+205:         """
+206:         extras: dict[str, dict[str, torch.Tensor]] = {
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=203
+199:                 {
+200:                     "episode": {term_name: tensor_per_reset_env},
+201:                     "episode_all": {term_name: tensor_per_all_envs},
+202:                     "raw_episode": {...},
+203:                     "raw_episode_all": {...},
+204:                 }
+205:         """
+206:         extras: dict[str, dict[str, torch.Tensor]] = {
+207:             "episode": {},
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=209
+205:         """
+206:         extras: dict[str, dict[str, torch.Tensor]] = {
+207:             "episode": {},
+208:             "episode_all": {},
+209:             "raw_episode": {},
+210:             "raw_episode_all": {},
+211:         }
+212: 
+213:         # Resolve environment ids to operate on
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=210
+206:         extras: dict[str, dict[str, torch.Tensor]] = {
+207:             "episode": {},
+208:             "episode_all": {},
+209:             "raw_episode": {},
+210:             "raw_episode_all": {},
+211:         }
+212: 
+213:         # Resolve environment ids to operate on
+214:         if env_ids is None:
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=231
+227:             return tensor.detach().clone()
+228: 
+229:         # Populate scaled reward statistics
+230:         for term_name in self._term_names:
+231:             rew_all = self._episode_sums[term_name] / self.env.max_episode_length_s
+232:             extras["episode_all"][f"rew_{term_name}"] = _clone(rew_all)
+233:             if env_ids_tensor is None:
+234:                 extras["episode"][f"rew_{term_name}"] = _clone(rew_all)
+235:             else:
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=239
+235:             else:
+236:                 extras["episode"][f"rew_{term_name}"] = _clone(rew_all[env_ids_slice])
+237: 
+238:             # Reset episodic sums for the completed environments
+239:             self._episode_sums[term_name][env_ids_slice] = 0.0
+240: 
+241:         # Populate raw (unscaled) reward statistics
+242:         for term_name in self._term_names:
+243:             rew_raw_all = self._episode_sums_raw[term_name] / self.env.max_episode_length_s
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=243
+239:             self._episode_sums[term_name][env_ids_slice] = 0.0
+240: 
+241:         # Populate raw (unscaled) reward statistics
+242:         for term_name in self._term_names:
+243:             rew_raw_all = self._episode_sums_raw[term_name] / self.env.max_episode_length_s
+244:             extras["raw_episode_all"][f"raw_rew_{term_name}"] = _clone(rew_raw_all)
+245:             if env_ids_tensor is None:
+246:                 extras["raw_episode"][f"raw_rew_{term_name}"] = _clone(rew_raw_all)
+247:             else:
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=244
+240: 
+241:         # Populate raw (unscaled) reward statistics
+242:         for term_name in self._term_names:
+243:             rew_raw_all = self._episode_sums_raw[term_name] / self.env.max_episode_length_s
+244:             extras["raw_episode_all"][f"raw_rew_{term_name}"] = _clone(rew_raw_all)
+245:             if env_ids_tensor is None:
+246:                 extras["raw_episode"][f"raw_rew_{term_name}"] = _clone(rew_raw_all)
+247:             else:
+248:                 extras["raw_episode"][f"raw_rew_{term_name}"] = _clone(rew_raw_all[env_ids_slice])
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=246
+242:         for term_name in self._term_names:
+243:             rew_raw_all = self._episode_sums_raw[term_name] / self.env.max_episode_length_s
+244:             extras["raw_episode_all"][f"raw_rew_{term_name}"] = _clone(rew_raw_all)
+245:             if env_ids_tensor is None:
+246:                 extras["raw_episode"][f"raw_rew_{term_name}"] = _clone(rew_raw_all)
+247:             else:
+248:                 extras["raw_episode"][f"raw_rew_{term_name}"] = _clone(rew_raw_all[env_ids_slice])
+249: 
+250:             self._episode_sums_raw[term_name][env_ids_slice] = 0.0
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=248
+244:             extras["raw_episode_all"][f"raw_rew_{term_name}"] = _clone(rew_raw_all)
+245:             if env_ids_tensor is None:
+246:                 extras["raw_episode"][f"raw_rew_{term_name}"] = _clone(rew_raw_all)
+247:             else:
+248:                 extras["raw_episode"][f"raw_rew_{term_name}"] = _clone(rew_raw_all[env_ids_slice])
+249: 
+250:             self._episode_sums_raw[term_name][env_ids_slice] = 0.0
+251: 
+252:         # Reset stateful reward terms
+================================================================================
+file=/home/aleru/Projects/holosoma/src/holosoma/holosoma/managers/reward/manager.py
+match_line=250
+246:                 extras["raw_episode"][f"raw_rew_{term_name}"] = _clone(rew_raw_all)
+247:             else:
+248:                 extras["raw_episode"][f"raw_rew_{term_name}"] = _clone(rew_raw_all[env_ids_slice])
+249: 
+250:             self._episode_sums_raw[term_name][env_ids_slice] = 0.0
+251: 
+252:         # Reset stateful reward terms
+253:         for instance in self._term_instances.values():
+254:             instance.reset(env_ids=env_ids_tensor)

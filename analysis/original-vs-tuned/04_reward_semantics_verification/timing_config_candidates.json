@@ -1,0 +1,10 @@
+{
+  "common_scale_factor": 0.019999998543528796,
+  "timing_candidates": [
+    {
+      "path": "simulator.config.sim.control_decimation",
+      "value": 4,
+      "numeric_match_to_common_factor": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+===== HOLOHI ANALYSIS WORKSPACE INVENTORY =====
+analysis_dir=/home/aleru/Projects/holosoma/analysis
+evidence_files=6
+
+===== COUNTS =====
+unclassified | analysis_script          | 5
+unclassified | documentation            | 1
+
+===== FINAL 80K CANDIDATES =====
+NONE
+
+===== TRAINING LOG CANDIDATES =====
+NONE
+
+===== EXISTING DERIVED DATA =====
+NONE
+
+manifest_csv=/home/aleru/Projects/holosoma/analysis/_audit/workspace_manifest.csv
+manifest_json=/home/aleru/Projects/holosoma/analysis/_audit/workspace_manifest.json
+WORKSPACE_INVENTORY=PASS

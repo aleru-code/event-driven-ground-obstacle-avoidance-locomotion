@@ -1,0 +1,624 @@
+{
+  "checkpoint": "/home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0080000.pt",
+  "experiment_config_type": "<class 'dict'>",
+  "experiment_config_top_keys": [
+    "action",
+    "algo",
+    "command",
+    "curriculum",
+    "env_class",
+    "eval_overrides",
+    "logger",
+    "nightly",
+    "observation",
+    "randomization",
+    "reward",
+    "robot",
+    "simulator",
+    "termination",
+    "terrain",
+    "training"
+  ],
+  "saved_config_files": [
+    "/home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/holosoma_config.yaml"
+  ],
+  "experiment_config_class_files": [
+    "/home/aleru/Projects/holosoma/src/holosoma/holosoma/config_types/experiment.py"
+  ],
+  "config_related_functions": [
+    {
+      "file": "conftest.py",
+      "line": 11,
+      "function": "pytest_configure",
+      "source": "def pytest_configure(config):"
+    },
+    {
+      "file": "src/holosoma/holosoma/train_agent.py",
+      "line": 62,
+      "function": "configure_multi_gpu",
+      "source": "def configure_multi_gpu() -> MultGPUConfig | None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/train_agent.py",
+      "line": 124,
+      "function": "configure_logging",
+      "source": "def configure_logging(distributed_conf: MultGPUConfig | None = None, log_dir: Path | None = None):"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/eval_utils.py",
+      "line": 66,
+      "function": "load_saved_experiment_config",
+      "source": "def load_saved_experiment_config(checkpoint_cfg: CheckpointConfig) -> tuple[ExperimentConfig, str | None]:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/eval_utils.py",
+      "line": 99,
+      "function": "_load_config_from_checkpoint",
+      "source": "def _load_config_from_checkpoint(checkpoint_path: Path) -> tuple[ExperimentConfig, str | None]:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/eval_utils.py",
+      "line": 121,
+      "function": "get_all_checkpoint_metadata",
+      "source": "def get_all_checkpoint_metadata(override_config: DictConfig) -> list[CheckpointMetadata]:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/eval_utils.py",
+      "line": 219,
+      "function": "load_checkpoint",
+      "source": "def load_checkpoint(checkpoint: str, log_dir: str) -> Path:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/inference_helpers.py",
+      "line": 254,
+      "function": "get_control_gains_from_config",
+      "source": "def get_control_gains_from_config(robot_config: RobotConfig) -> tuple[list[float], list[float]]:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/inference_helpers.py",
+      "line": 289,
+      "function": "get_urdf_text_from_robot_config",
+      "source": "def get_urdf_text_from_robot_config(robot_config: RobotConfig) -> tuple[str, str]:"
+    },
+    {
+      "file": "src/holosoma/holosoma/config_types/run_sim.py",
+      "line": 27,
+      "function": "default_training_config",
+      "source": "def default_training_config() -> TrainingConfig:"
+    },
+    {
+      "file": "src/holosoma/holosoma/config_types/run_sim.py",
+      "line": 32,
+      "function": "default_logger_config",
+      "source": "def default_logger_config() -> LoggerConfig:"
+    },
+    {
+      "file": "src/holosoma/holosoma/config_types/experiment.py",
+      "line": 168,
+      "function": "get_nightly_config",
+      "source": "def get_nightly_config(self) -> ExperimentConfig:"
+    },
+    {
+      "file": "src/holosoma/holosoma/config_types/experiment.py",
+      "line": 183,
+      "function": "get_eval_config",
+      "source": "def get_eval_config(self) -> ExperimentConfig:"
+    },
+    {
+      "file": "src/holosoma/holosoma/config_types/experiment.py",
+      "line": 218,
+      "function": "save_config",
+      "source": "def save_config(self, path: str) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/config_types/env.py",
+      "line": 39,
+      "function": "get_tyro_env_config",
+      "source": "def get_tyro_env_config(tyro_config: ExperimentConfig) -> EnvConfig:"
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/modules/augmentation_utils.py",
+      "line": 43,
+      "function": "_init_observation_config",
+      "source": "def _init_observation_config(self) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/modules/augmentation_utils.py",
+      "line": 59,
+      "function": "_init_observation_config_direct",
+      "source": "def _init_observation_config_direct(self) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/modules/augmentation_utils.py",
+      "line": 95,
+      "function": "_init_observation_config_from_manager",
+      "source": "def _init_observation_config_from_manager(self) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/modules/augmentation_utils.py",
+      "line": 150,
+      "function": "_init_robot_config",
+      "source": "def _init_robot_config(self) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/modules/ppo_modules.py",
+      "line": 37,
+      "function": "_process_module_config",
+      "source": "def _process_module_config(self, module_config_dict, num_actions):"
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/modules/logging_utils.py",
+      "line": 434,
+      "function": "save_checkpoint_artifact",
+      "source": "def save_checkpoint_artifact(self, state_dict: dict[str, Any], path: str) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/base_algo/base_algo.py",
+      "line": 53,
+      "function": "attach_checkpoint_metadata",
+      "source": "def attach_checkpoint_metadata("
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/base_algo/base_algo.py",
+      "line": 63,
+      "function": "_checkpoint_metadata",
+      "source": "def _checkpoint_metadata(self, iteration: int | None = None) -> dict[str, Any]:"
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/ppo/ppo.py",
+      "line": 202,
+      "function": "_init_config",
+      "source": "def _init_config(self) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/modules/tests/test_logging_utils.py",
+      "line": 170,
+      "function": "test_save_checkpoint_artifact",
+      "source": "def test_save_checkpoint_artifact(prefixed_logging_helper, mock_wandb, tmp_path):"
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/modules/tests/test_module_dimensions.py",
+      "line": 17,
+      "function": "simple_module_config",
+      "source": "def simple_module_config():"
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/modules/tests/test_module_dimensions.py",
+      "line": 189,
+      "function": "test_various_history_configurations",
+      "source": "def test_various_history_configurations(simple_module_config, history_length, single_frame_dim):"
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/modules/tests/test_augmentation_utils.py",
+      "line": 100,
+      "function": "mock_env_direct_config",
+      "source": "def mock_env_direct_config():"
+    },
+    {
+      "file": "src/holosoma/holosoma/agents/modules/tests/test_augmentation_utils.py",
+      "line": 178,
+      "function": "test_symmetry_utils_initialization_direct_config",
+      "source": "def test_symmetry_utils_initialization_direct_config(mock_env_direct_config):"
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/shared/terrain.py",
+      "line": 62,
+      "function": "_initialize_obj_config",
+      "source": "def _initialize_obj_config(self) -> trimesh.Trimesh:"
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/shared/terrain.py",
+      "line": 94,
+      "function": "_initialize_terrain_config",
+      "source": "def _initialize_terrain_config(self) -> trimesh.Trimesh:"
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/isaacsim/usd_physics_utils.py",
+      "line": 326,
+      "function": "apply_physics_config_to_usd",
+      "source": "def apply_physics_config_to_usd("
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/isaacsim/isaacsim.py",
+      "line": 490,
+      "function": "_load_scene_config",
+      "source": "def _load_scene_config(self) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/isaacsim/usd_file_loader.py",
+      "line": 206,
+      "function": "_generate_prim_configs_with_auto_paths",
+      "source": "def _generate_prim_configs_with_auto_paths("
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/isaacsim/usd_file_loader.py",
+      "line": 728,
+      "function": "_create_rigid_object_config",
+      "source": "def _create_rigid_object_config("
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/mujoco/scene_manager.py",
+      "line": 383,
+      "function": "_configure_robot_collisions",
+      "source": "def _configure_robot_collisions(self, robot_spec: mujoco.MjSpec, enable_self_collisions: bool) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/isaacgym/urdf_scene_loader.py",
+      "line": 501,
+      "function": "_get_asset_config_for_scene_object",
+      "source": "def _get_asset_config_for_scene_object(self, object_name: str, scene_file: SceneFileConfig) -> AssetConfig:"
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/isaacgym/urdf_scene_loader.py",
+      "line": 507,
+      "function": "_get_asset_config_for_rigid_object",
+      "source": "def _get_asset_config_for_rigid_object(self, object_name: str, obj: RigidObjectConfig) -> AssetConfig:"
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/isaacgym/urdf_scene_loader.py",
+      "line": 513,
+      "function": "_get_default_asset_config",
+      "source": "def _get_default_asset_config(self, is_scene_object: bool) -> AssetConfig:"
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/isaacgym/urdf_scene_loader.py",
+      "line": 521,
+      "function": "_apply_physics_config",
+      "source": "def _apply_physics_config(self, asset_config, physics_config, object_name: str):"
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/isaacgym/urdf_scene_loader.py",
+      "line": 550,
+      "function": "_find_physics_config_by_pattern",
+      "source": "def _find_physics_config_by_pattern(self, object_name: str, object_configs):"
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/isaacgym/urdf_scene_loader.py",
+      "line": 815,
+      "function": "_extract_physics_config_from_asset_config",
+      "source": "def _extract_physics_config_from_asset_config(self, asset_config):"
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/isaacgym/isaacgym.py",
+      "line": 478,
+      "function": "_apply_dof_armature_from_config_to_props",
+      "source": "def _apply_dof_armature_from_config_to_props(self, props):"
+    },
+    {
+      "file": "src/holosoma/holosoma/simulator/isaacgym/physics.py",
+      "line": 73,
+      "function": "apply_mass_from_config",
+      "source": "def apply_mass_from_config("
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 35,
+      "function": "test_get_all_checkpoint_metadata_from_wandb",
+      "source": "def test_get_all_checkpoint_metadata_from_wandb(mock_wandb_api: mock.MagicMock) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 76,
+      "function": "test_get_all_checkpoint_metadata_from_local",
+      "source": "def test_get_all_checkpoint_metadata_from_local(tmp_path: Path) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 106,
+      "function": "test_get_all_checkpoint_metadata_no_inputs",
+      "source": "def test_get_all_checkpoint_metadata_no_inputs() -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 119,
+      "function": "_create_yaml_config",
+      "source": "def _create_yaml_config(tmp_path, content=None):"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 139,
+      "function": "_mock_wandb_config_download",
+      "source": "def _mock_wandb_config_download(mock_wandb_api, config_path):"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 154,
+      "function": "test_load_saved_experiment_config_from_wandb",
+      "source": "def test_load_saved_experiment_config_from_wandb(tmp_path: Path) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 167,
+      "function": "test_load_saved_experiment_config_with_wandb_prefix",
+      "source": "def test_load_saved_experiment_config_with_wandb_prefix(tmp_path: Path) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 179,
+      "function": "test_load_saved_experiment_config_with_wandb_runs_segment",
+      "source": "def test_load_saved_experiment_config_with_wandb_runs_segment(tmp_path: Path) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 191,
+      "function": "test_load_saved_experiment_config_with_wandb_run_only",
+      "source": "def test_load_saved_experiment_config_with_wandb_run_only(tmp_path: Path) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 203,
+      "function": "test_load_saved_experiment_config_from_checkpoint",
+      "source": "def test_load_saved_experiment_config_from_checkpoint(tmp_path: Path) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 222,
+      "function": "test_load_saved_experiment_config_no_inputs",
+      "source": "def test_load_saved_experiment_config_no_inputs() -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 232,
+      "function": "test_load_checkpoint",
+      "source": "def test_load_checkpoint(tmp_path: Path) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 271,
+      "function": "test_load_checkpoint_with_wandb_prefix",
+      "source": "def test_load_checkpoint_with_wandb_prefix(tmp_path: Path) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 298,
+      "function": "test_load_checkpoint_with_wandb_runs_segment",
+      "source": "def test_load_checkpoint_with_wandb_runs_segment(tmp_path: Path) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 318,
+      "function": "test_load_checkpoint_log_dir_copy_behavior",
+      "source": "def test_load_checkpoint_log_dir_copy_behavior(tmp_path: Path) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/utils/tests/test_eval_utils.py",
+      "line": 354,
+      "function": "test_load_checkpoint_updates_stale_copy",
+      "source": "def test_load_checkpoint_updates_stale_copy(tmp_path: Path) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/envs/locomotion/locomotion_manager.py",
+      "line": 199,
+      "function": "get_checkpoint_state",
+      "source": "def get_checkpoint_state(self) -> dict[str, torch.Tensor | float]:"
+    },
+    {
+      "file": "src/holosoma/holosoma/envs/locomotion/locomotion_manager.py",
+      "line": 206,
+      "function": "load_checkpoint_state",
+      "source": "def load_checkpoint_state(self, state: dict[str, torch.Tensor | float] | None) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/envs/base_task/base_task.py",
+      "line": 205,
+      "function": "get_checkpoint_state",
+      "source": "def get_checkpoint_state(self) -> dict[str, torch.Tensor | float]:"
+    },
+    {
+      "file": "src/holosoma/holosoma/envs/base_task/base_task.py",
+      "line": 209,
+      "function": "load_checkpoint_state",
+      "source": "def load_checkpoint_state(self, state: dict[str, torch.Tensor | float] | None) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/envs/wbt/wbt_manager.py",
+      "line": 28,
+      "function": "_configure_default_dof_pos",
+      "source": "def _configure_default_dof_pos(self):"
+    },
+    {
+      "file": "src/holosoma/holosoma/managers/randomization/terms/locomotion.py",
+      "line": 186,
+      "function": "configure",
+      "source": "def configure("
+    },
+    {
+      "file": "src/holosoma/holosoma/managers/randomization/terms/locomotion.py",
+      "line": 1129,
+      "function": "configure_torque_rfi",
+      "source": "def configure_torque_rfi("
+    },
+    {
+      "file": "src/holosoma/holosoma/managers/curriculum/terms/locomotion.py",
+      "line": 219,
+      "function": "configure_reward_penalty",
+      "source": "def configure_reward_penalty("
+    },
+    {
+      "file": "src/holosoma/holosoma/managers/action/terms/joint_control.py",
+      "line": 263,
+      "function": "configure_torque_rfi",
+      "source": "def configure_torque_rfi(self, *, enabled: bool, rfi_lim: float | None = None) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/managers/action/terms/joint_control.py",
+      "line": 300,
+      "function": "_configure_pd_gains",
+      "source": "def _configure_pd_gains(self, env: Any) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/managers/action/terms/joint_control.py",
+      "line": 326,
+      "function": "_configure_action_scales",
+      "source": "def _configure_action_scales(self, env: Any) -> None:"
+    },
+    {
+      "file": "src/holosoma/holosoma/config_types/tests/test_tyro_cli.py",
+      "line": 7,
+      "function": "test_experiment_config",
+      "source": "def test_experiment_config():"
+    },
+    {
+      "file": "src/holosoma/tests/simulators/test_camera_controller.py",
+      "line": 390,
+      "function": "test_unsupported_camera_config_type",
+      "source": "def test_unsupported_camera_config_type(self, mock_simulator):"
+    },
+    {
+      "file": "src/holosoma_retargeting/holosoma_retargeting/config_values/data_type.py",
+      "line": 10,
+      "function": "get_default_motion_data_config",
+      "source": "def get_default_motion_data_config("
+    },
+    {
+      "file": "src/holosoma_retargeting/holosoma_retargeting/config_values/data_type.py",
+      "line": 26,
+      "function": "get_motion_data_config_from_cli",
+      "source": "def get_motion_data_config_from_cli() -> MotionDataConfig:"
+    },
+    {
+      "file": "src/holosoma_retargeting/holosoma_retargeting/config_values/robot.py",
+      "line": 10,
+      "function": "get_default_robot_config",
+      "source": "def get_default_robot_config(robot_type: str = \"g1\") -> RobotConfig:"
+    },
+    {
+      "file": "src/holosoma_retargeting/holosoma_retargeting/config_values/robot.py",
+      "line": 22,
+      "function": "get_robot_config_from_cli",
+      "source": "def get_robot_config_from_cli() -> RobotConfig:"
+    },
+    {
+      "file": "src/holosoma_retargeting/holosoma_retargeting/config_values/viser.py",
+      "line": 8,
+      "function": "get_default_viser_config",
+      "source": "def get_default_viser_config() -> ViserConfig:"
+    },
+    {
+      "file": "src/holosoma_retargeting/holosoma_retargeting/config_values/data_conversion.py",
+      "line": 8,
+      "function": "get_default_data_conversion_config",
+      "source": "def get_default_data_conversion_config("
+    },
+    {
+      "file": "src/holosoma_retargeting/holosoma_retargeting/examples/parallel_robot_retarget.py",
+      "line": 96,
+      "function": "generate_augmentation_configs",
+      "source": "def generate_augmentation_configs(task_type: str, augmentation: bool = True):"
+    },
+    {
+      "file": "src/holosoma_retargeting/holosoma_retargeting/examples/robot_retarget.py",
+      "line": 134,
+      "function": "validate_config",
+      "source": "def validate_config(cfg: RetargetingConfig) -> None:"
+    },
+    {
+      "file": "src/holosoma_retargeting/holosoma_retargeting/examples/robot_retarget.py",
+      "line": 447,
+      "function": "build_retargeter_kwargs_from_config",
+      "source": "def build_retargeter_kwargs_from_config("
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/policies/base.py",
+      "line": 70,
+      "function": "_init_robot_config",
+      "source": "def _init_robot_config(self, robot_config: RobotConfig):"
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/policies/base.py",
+      "line": 116,
+      "function": "_init_obs_config",
+      "source": "def _init_obs_config(self):"
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/policies/wbt.py",
+      "line": 311,
+      "function": "_configure_action_scales",
+      "source": "def _configure_action_scales(self) -> None:"
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/utils/wandb.py",
+      "line": 72,
+      "function": "load_checkpoint",
+      "source": "def load_checkpoint("
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/policies/tests/test_select_policy_class.py",
+      "line": 23,
+      "function": "_config",
+      "source": "def _config(*, robot_type=\"g1_29dof\", actor_obs=None, policy_type=None):"
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/utils/tests/test_wandb.py",
+      "line": 32,
+      "function": "test_load_checkpoint_local_passthrough",
+      "source": "def test_load_checkpoint_local_passthrough():"
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/utils/tests/test_wandb.py",
+      "line": 36,
+      "function": "test_load_checkpoint_cache_hit_skips_download",
+      "source": "def test_load_checkpoint_cache_hit_skips_download(tmp_path, monkeypatch):"
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/utils/tests/test_wandb.py",
+      "line": 48,
+      "function": "test_load_checkpoint_atomic_download",
+      "source": "def test_load_checkpoint_atomic_download(tmp_path, monkeypatch):"
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/utils/tests/test_wandb.py",
+      "line": 67,
+      "function": "test_load_checkpoint_interrupted_download_leaves_no_cache_entry",
+      "source": "def test_load_checkpoint_interrupted_download_leaves_no_cache_entry(tmp_path, monkeypatch):"
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/config/config_values/inference.py",
+      "line": 93,
+      "function": "get_annotated_inference_config",
+      "source": "def get_annotated_inference_config() -> type:"
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/config/tests/test_task_config.py",
+      "line": 118,
+      "function": "test_default_configs_use_keyboard",
+      "source": "def test_default_configs_use_keyboard(self):"
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/sdk/unitree/unitree_interface_mp.py",
+      "line": 182,
+      "function": "update_config",
+      "source": "def update_config(self, robot_config: RobotConfig):"
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/sdk/base/base_interface.py",
+      "line": 59,
+      "function": "update_config",
+      "source": "def update_config(self, robot_config: RobotConfig):"
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/sdk/booster/booster_interface.py",
+      "line": 43,
+      "function": "update_config",
+      "source": "def update_config(self, robot_config: RobotConfig):"
+    },
+    {
+      "file": "src/holosoma_inference/holosoma_inference/sdk/booster/command_sender/base/basic_command_sender.py",
+      "line": 8,
+      "function": "_get_config_value",
+      "source": "def _get_config_value(config: RobotConfig | dict, key: str, default=None):"
+    },
+    {
+      "file": "tests/e2e/test_training.py",
+      "line": 24,
+      "function": "extract_checkpoint_path",
+      "source": "def extract_checkpoint_path(training_output: str) -> str | None:"
+    },
+    {
+      "file": "tests/e2e/test_run_policy.py",
+      "line": 111,
+      "function": "test_run_policy_with_trained_checkpoint",
+      "source": "def test_run_policy_with_trained_checkpoint(workflow_name: str, config_name: str):"
+    }
+  ]
+}

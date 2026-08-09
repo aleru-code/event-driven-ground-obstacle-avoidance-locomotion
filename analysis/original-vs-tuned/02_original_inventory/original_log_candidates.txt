@@ -1,0 +1,2 @@
+/home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/train.log
+/home/aleru/Projects/holosoma/outputs/training/policy-tuning/step8_resume50k_to80k_console.log

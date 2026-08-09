@@ -1,0 +1,140 @@
+
+===== 1. PRECONDITIONS =====
+runtime_processes=NONE
+
+===== 2. ORIGINAL train.log METRIC COUNTS =====
+Learning iteration                     0
+Mean reward:                           0
+Mean episode length:                   0
+rew_tracking_lin_vel:                  0
+rew_tracking_ang_vel:                  0
+rew_pose:                              0
+Env/average_episode_length:            0
+actor_loss:                            0
+qf_loss:                               0
+alpha_loss:                            0
+
+train_log_size_bytes=61736
+train_log_sha256=f8e7798b71c982b8fa9cc6692dbb49b8eb213bec01be82fc14e4b7edfdbcbe4e
+
+===== 3. SAMPLE METRIC LINES FROM train.log =====
+--- first Learning iteration lines ---
+
+--- last Learning iteration lines ---
+
+--- first Mean reward lines ---
+
+--- last Mean reward lines ---
+
+===== 4. ORIGINAL RUN FILE INVENTORY =====
+27911 | 2026-08-09 17:57:49.6921586130 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/holosoma_config.yaml
+61736 | 2026-08-09 19:30:06.6147910020 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/train.log
+967911 | 2026-08-09 18:03:05.2922269790 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0005000.onnx
+967912 | 2026-08-09 18:08:42.3052258320 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0010000.onnx
+967912 | 2026-08-09 18:14:20.0307337020 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0015000.onnx
+967912 | 2026-08-09 18:20:00.6689424450 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0020000.onnx
+967912 | 2026-08-09 18:25:37.2028399370 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0025000.onnx
+967912 | 2026-08-09 18:31:18.9336825170 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0030000.onnx
+967912 | 2026-08-09 18:36:57.9821365470 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0035000.onnx
+967912 | 2026-08-09 18:42:36.4395138940 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0040000.onnx
+967912 | 2026-08-09 18:48:13.9729033730 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0045000.onnx
+967912 | 2026-08-09 18:53:54.7501812300 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0050000.onnx
+967912 | 2026-08-09 18:59:39.3599128350 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0055000.onnx
+967912 | 2026-08-09 19:05:32.8747677410 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0060000.onnx
+967912 | 2026-08-09 19:11:34.5284727750 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0065000.onnx
+967912 | 2026-08-09 19:17:45.0466263530 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0070000.onnx
+967912 | 2026-08-09 19:23:56.3394609350 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0075000.onnx
+967912 | 2026-08-09 19:30:06.6147910020 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0080000.onnx
+18594903 | 2026-08-09 18:03:05.2489368520 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0005000.pt
+18594903 | 2026-08-09 18:08:42.2805789480 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0010000.pt
+18594903 | 2026-08-09 18:14:20.0069538640 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0015000.pt
+18594903 | 2026-08-09 18:20:00.6452179440 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0020000.pt
+18594903 | 2026-08-09 18:25:37.1767594240 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0025000.pt
+18594903 | 2026-08-09 18:31:18.9091130250 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0030000.pt
+18594903 | 2026-08-09 18:36:57.9592368470 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0035000.pt
+18594903 | 2026-08-09 18:42:36.4162625260 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0040000.pt
+18594903 | 2026-08-09 18:48:13.9522232710 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0045000.pt
+18594903 | 2026-08-09 18:53:54.7276166540 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0050000.pt
+18594903 | 2026-08-09 18:59:39.3311332510 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0055000.pt
+18594903 | 2026-08-09 19:05:32.8509766830 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0060000.pt
+18594903 | 2026-08-09 19:11:34.4979011790 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0065000.pt
+18594903 | 2026-08-09 19:17:45.0225135200 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0070000.pt
+18594903 | 2026-08-09 19:23:56.3140108950 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0075000.pt
+18594903 | 2026-08-09 19:30:06.5694017190 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/model_0080000.pt
+21582266 | 2026-08-09 19:30:06.5072332820 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/events.out.tfevents.1786291069.aleru-Predator-PHN16-71.1482357.0
+
+===== 5. STRUCTURED METRIC FILE CANDIDATES =====
+21582266 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/events.out.tfevents.1786291069.aleru-Predator-PHN16-71.1482357.0
+
+===== 6. SEARCH FOR FULL CONSOLE METRIC LOGS =====
+
+candidate=/home/aleru/Projects/holosoma/outputs/training/policy-tuning/step6r_resume30k_to50k_console.log
+size_bytes=10074597
+iteration_blocks=2001
+reward_blocks=1997
+original_run_mentions=0
+sha256=5f1b5bf407a1773e46dc22c6b43953cfe1adc011b68b8101063c76daff5cb682
+
+candidate=/home/aleru/Projects/holosoma/outputs/training/policy-tuning/step6_tuned_v1_50k_console.log
+size_bytes=15831040
+iteration_blocks=3201
+reward_blocks=3201
+original_run_mentions=0
+sha256=8a19b81820422963d6e203d079bb9d7821d55c4bd9b2a146f575196dff973c82
+
+candidate=/home/aleru/Projects/holosoma/outputs/training/policy-tuning/step8_resume50k_to80k_console.log
+size_bytes=15004212
+iteration_blocks=3001
+reward_blocks=2996
+original_run_mentions=0
+sha256=38d476b3a96c8b5630df48e2de0eca7219c26708e00419cad39ab3e0888cee6b
+
+candidate=/home/aleru/Projects/holosoma/outputs/logs/training/policy-switch-10k/policy-b-seed43-training.log
+size_bytes=4828514
+iteration_blocks=946
+reward_blocks=946
+original_run_mentions=0
+sha256=8aeaa053084bb047ac55c365f043e3e3612f45ab4bdfd634fc9356defebe8852
+
+candidate=/home/aleru/Projects/holosoma/outputs/logs/training/policy-switch-10k/policy-a-seed42-training.log
+size_bytes=4863114
+iteration_blocks=946
+reward_blocks=946
+original_run_mentions=0
+sha256=2996fc64722b9368c78792a9c441d7053a6f5ed4429d703adf3c9987965d7587
+
+===== 7. FILES CREATED DURING ORIGINAL RUN WINDOW =====
+21582266 | 2026-08-09 19:30:06.5072332820 | /home/aleru/Projects/holosoma/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion/events.out.tfevents.1786291069.aleru-Predator-PHN16-71.1482357.0
+
+===== 8. SHELL HISTORY CLUES =====
+
+history=/home/aleru/.bash_history
+
+history=/home/aleru/.zsh_history
+145543:  --training.name "original_holosoma_80k" \\
+145565:  --training.name "original_holosoma_80k" \\
+145587:  --training.name "original_holosoma_80k" \\
+145610:    --training.name "original_holosoma_80k" \\
+145714:        -name '20260809_155747-original_holosoma_80k-locomotion' \\
+145758:ORIGINAL_RUN="$REPO/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion"\
+145873:ORIGINAL_RUN="$REPO/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion"\
+145965:        -e 'original_holosoma_80k' \\
+146002:        -e 'original_holosoma_80k' \\
+146040:ORIGINAL_RUN="$REPO/logs/hv-g1-manager/20260809_155747-original_holosoma_80k-locomotion"\
+146171:        grep -Iac 'original_holosoma_80k' "$FILE" 2>/dev/null \\
+146227:            -e 'original_holosoma_80k' \\
+146228:            -e '20260809_155747' \\
+
+===== 9. INTERPRETATION CHECK =====
+train_log_iteration_blocks=0
+train_log_reward_blocks=0
+train_log_status=NOT_FULL_CONSOLE_METRIC_LOG
+
+===== 10. FINAL STATE =====
+report=/home/aleru/Projects/holosoma/analysis/original-vs-tuned/02_original_inventory/original_metric_source_audit.txt
+report_sha256=c3e21d0f2791f322b7cf572265e5a3507c4749b7bf533355ad58f7c46e6935d8
+training_started=NO
+deployment_started=NO
+source_modified=NO
+runtime_processes=NONE
+STAGE_2B_METRIC_SOURCE_AUDIT=PASS

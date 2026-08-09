@@ -1,0 +1,17 @@
+step,original_mean_reward,tuned_mean_reward,interpretation
+5000,37.44489933013916,28.60203353881836,within-run learning diagnostic only; cross-run objective scale differs
+10000,132.83447311401366,68.88727981567382,within-run learning diagnostic only; cross-run objective scale differs
+15000,87.56227813720703,62.148904190063476,within-run learning diagnostic only; cross-run objective scale differs
+20000,117.17166488647462,97.09602096557617,within-run learning diagnostic only; cross-run objective scale differs
+25000,121.94638107299805,100.04164154052734,within-run learning diagnostic only; cross-run objective scale differs
+30000,127.00176361083984,127.85587158203126,within-run learning diagnostic only; cross-run objective scale differs
+35000,126.74662002563477,116.56560073852539,within-run learning diagnostic only; cross-run objective scale differs
+40000,125.59320617675782,128.47074279785156,within-run learning diagnostic only; cross-run objective scale differs
+45000,132.60610275268556,129.23252639770507,within-run learning diagnostic only; cross-run objective scale differs
+50000,137.62282440185547,130.4188073730469,within-run learning diagnostic only; cross-run objective scale differs
+55000,141.9612564086914,105.7365869140625,within-run learning diagnostic only; cross-run objective scale differs
+60000,139.92450897216796,126.21563980102539,within-run learning diagnostic only; cross-run objective scale differs
+65000,140.8186749267578,135.47902954101562,within-run learning diagnostic only; cross-run objective scale differs
+70000,139.83716705322266,132.57810501098632,within-run learning diagnostic only; cross-run objective scale differs
+75000,137.53337646484374,132.4773435974121,within-run learning diagnostic only; cross-run objective scale differs
+80000,137.75559600830078,131.9830615234375,within-run learning diagnostic only; cross-run objective scale differs

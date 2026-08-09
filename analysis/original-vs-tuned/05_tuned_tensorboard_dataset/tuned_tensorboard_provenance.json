@@ -1,0 +1,116 @@
+{
+  "experiment": "Tuned HoloSoma 5k-80k",
+  "branch_boundaries": {
+    "original": "<=30000",
+    "resume30k": "30000<iteration<=50000",
+    "resume50k": "50000<iteration<=80000"
+  },
+  "segments": [
+    {
+      "name": "original",
+      "run_dir": "/home/aleru/Projects/holosoma/logs/hv-g1-manager/20260808_180941-g1_29dof_fast_sac_tuned_v1_50k-locomotion",
+      "event_file": "/home/aleru/Projects/holosoma/logs/hv-g1-manager/20260808_180941-g1_29dof_fast_sac_tuned_v1_50k-locomotion/events.out.tfevents.1786212584.aleru-Predator-PHN16-71.1691905.0",
+      "event_size_bytes": 8675328,
+      "event_sha256": "976aa0d9b413d1bfc28b62c125a49f7247c1539da1ba5005ddfcd1cda764b33c",
+      "min_exclusive": null,
+      "max_inclusive": 30000
+    },
+    {
+      "name": "resume30k",
+      "run_dir": "/home/aleru/Projects/holosoma/logs/hv-g1-manager/20260808_192339-g1_29dof_fast_sac_tuned_v1_50k_resume30k-locomotion",
+      "event_file": "/home/aleru/Projects/holosoma/logs/hv-g1-manager/20260808_192339-g1_29dof_fast_sac_tuned_v1_50k_resume30k-locomotion/events.out.tfevents.1786217025.aleru-Predator-PHN16-71.25859.0",
+      "event_size_bytes": 5343986,
+      "event_sha256": "e0b8dca37349ff757f16c5090881a28a24b6c2b37bc6215a02b970b4dd0703a8",
+      "min_exclusive": 30000,
+      "max_inclusive": 50000
+    },
+    {
+      "name": "resume50k",
+      "run_dir": "/home/aleru/Projects/holosoma/logs/hv-g1-manager/20260808_201040-g1_29dof_fast_sac_tuned_v1_80k_resume50k-locomotion",
+      "event_file": "/home/aleru/Projects/holosoma/logs/hv-g1-manager/20260808_201040-g1_29dof_fast_sac_tuned_v1_80k_resume50k-locomotion/events.out.tfevents.1786219843.aleru-Predator-PHN16-71.85923.0",
+      "event_size_bytes": 7915564,
+      "event_sha256": "5a22481a9fe355d13db6f2d0cb6b4b6bd0b0517008c6a026e0e560a392bbc141",
+      "min_exclusive": 50000,
+      "max_inclusive": 80000
+    }
+  ],
+  "canonical_grid": {
+    "first": 550,
+    "last": 80000,
+    "interval": 10,
+    "expected_full_grid_rows": 7946,
+    "observed_rows": 7939,
+    "missing_resume_logging_steps": [
+      30010,
+      30020,
+      30030,
+      50010,
+      50020,
+      50030,
+      50040
+    ],
+    "missing_resume_logging_count": 7,
+    "interpolation_used": false,
+    "discarded_branch_backfill_used": false,
+    "interpretation": "Seven TensorBoard scalar points are absent immediately after resumed process startup. They are preserved as documented logging gaps and do not fall inside any trailing 500-iteration checkpoint analysis window."
+  },
+  "window_definition": "checkpoint - 500 < iteration <= checkpoint",
+  "rows_per_checkpoint_window": 50,
+  "standard_deviation": "population standard deviation",
+  "tag_mapping": {
+    "mean_reward": "Train/mean_reward",
+    "mean_episode_length": "Train/mean_episode_length",
+    "env_average_episode_length": "Env/average_episode_length",
+    "tracking_lin_vel": "Episode/rew_tracking_lin_vel",
+    "tracking_ang_vel": "Episode/rew_tracking_ang_vel",
+    "penalty_ang_vel_xy": "Episode/rew_penalty_ang_vel_xy",
+    "penalty_orientation": "Episode/rew_penalty_orientation",
+    "penalty_action_rate": "Episode/rew_penalty_action_rate",
+    "feet_phase": "Episode/rew_feet_phase",
+    "pose": "Episode/rew_pose",
+    "penalty_close_feet_xy": "Episode/rew_penalty_close_feet_xy",
+    "penalty_feet_ori": "Episode/rew_penalty_feet_ori",
+    "alive": "Episode/rew_alive",
+    "actor_loss": "Loss/actor_loss",
+    "qf_loss": "Loss/qf_loss",
+    "qf_max": "Loss/qf_max",
+    "qf_min": "Loss/qf_min",
+    "alpha_loss": "Loss/alpha_loss",
+    "alpha_value": "Loss/alpha_value",
+    "policy_entropy": "Loss/policy_entropy",
+    "action_std": "Loss/action_std",
+    "env_rewards": "Loss/env_rewards",
+    "action_clip_frac": "Env/action_clip_frac",
+    "penalty_scale": "Env/penalty_scale"
+  },
+  "raw_tag_mapping": {
+    "raw_tracking_lin_vel": "RawEpisode/raw_rew_tracking_lin_vel",
+    "raw_tracking_ang_vel": "RawEpisode/raw_rew_tracking_ang_vel",
+    "raw_penalty_ang_vel_xy": "RawEpisode/raw_rew_penalty_ang_vel_xy",
+    "raw_penalty_orientation": "RawEpisode/raw_rew_penalty_orientation",
+    "raw_penalty_action_rate": "RawEpisode/raw_rew_penalty_action_rate",
+    "raw_feet_phase": "RawEpisode/raw_rew_feet_phase",
+    "raw_pose": "RawEpisode/raw_rew_pose",
+    "raw_penalty_close_feet_xy": "RawEpisode/raw_rew_penalty_close_feet_xy",
+    "raw_penalty_feet_ori": "RawEpisode/raw_rew_penalty_feet_ori",
+    "raw_alive": "RawEpisode/raw_rew_alive"
+  },
+  "reward_weights": {
+    "tracking_lin_vel": 2.2,
+    "tracking_ang_vel": 1.5,
+    "penalty_ang_vel_xy": -1.0,
+    "penalty_orientation": -10.0,
+    "penalty_action_rate": -2.0,
+    "feet_phase": 5.0,
+    "pose": -0.5,
+    "penalty_close_feet_xy": -10.0,
+    "penalty_feet_ori": -5.0,
+    "alive": 10.0
+  },
+  "legacy_console_summary": "/home/aleru/Projects/holosoma/outputs/validation/policy-tuning/report-data/checkpoint_summary_5k_80k.csv",
+  "console_tensorboard_crosscheck": {
+    "values": 192,
+    "max_absolute_difference": 0.001000738525405609,
+    "mean_absolute_difference": 4.185905078847572e-05
+  }
+}

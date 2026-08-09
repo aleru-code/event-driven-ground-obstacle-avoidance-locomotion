@@ -1,0 +1,3 @@
+experiment,selected_checkpoint,selection_mean_reward,episode_length,raw_tracking_lin_vel,raw_tracking_ang_vel,status
+Original,55000,141.9612564086914,972.5520385742187,21.563009807041713,25.65451260002292,training-screening candidate only
+Tuned,65000,135.47902954101562,963.2549230957031,22.356310443878172,24.496951599121093,training-screening candidate only
